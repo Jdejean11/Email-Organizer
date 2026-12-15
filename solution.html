@@ -275,7 +275,7 @@ function icsFor(g) {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Concert Trip Planner//EN', 'BEGIN:VEVENT',
     'UID:' + d + '-' + g.artist.replace(/\W+/g, '') + '@concert-trip-planner', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     start, end, 'SUMMARY:' + esc(g.artist + ' live'), 'LOCATION:' + esc([g.venue, g.city].filter(Boolean).join(', ')),
-    'DESCRIPTION:' + esc('Tickets: ' + g.link), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    (g.link ? 'DESCRIPTION:' + esc('Tickets: ' + g.link) : 'DESCRIPTION:' + esc('Concert in ' + g.city)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 
 async function fillTrip(g, box) {
