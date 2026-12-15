@@ -108,7 +108,7 @@
     <section class="panel" aria-labelledby="solution-title">
       <p class="kicker">Card 1 · The solution</p>
       <h1 id="solution-title" class="slide-title">Concert Trip Planner</h1>
-      <p class="intro">The UK concerts I want to go to before June 2027. Open any concert to get a small trip planned around it, starting from my home base in London.</p>
+      <p class="intro">The concerts I want to go to in the UK and Europe before June 2027. Open any concert to get a small trip planned around it, starting from my home base in London.</p>
       <p class="sample-note" id="sample-note" hidden>Some of these are <strong>example concerts</strong> while I add my real ones. The trip plans, distances and places to visit are real.</p>
 
       <div class="toolbar">
@@ -117,7 +117,7 @@
         <label><input type="checkbox" id="weekends"> Weekends only</label>
       </div>
       <div id="list"></div>
-      <p class="muted">Places and descriptions from Wikipedia. Train times are rough estimates, so check before you book.</p>
+      <p class="muted">Places and descriptions from Wikipedia. Travel times are rough estimates, so check before you book.</p>
     </section>
   </main>
 
@@ -145,14 +145,16 @@ const concerts = (window.CONCERTS || [])
 
 // ---------- Places (Open-Meteo geocoder, UK only) ----------
 const placeCache = {};
-function findCity(city) {
-  if (!placeCache[city]) {
-    placeCache[city] = fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&countryCode=GB&name=' + encodeURIComponent(city))
+const ccOf = g => (g.country || 'GB').toUpperCase();
+function findCity(city, cc) {
+  const key = city + '|' + cc;
+  if (!placeCache[key]) {
+    placeCache[key] = fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&countryCode=' + cc + '&name=' + encodeURIComponent(city))
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => { const p = (d.results || [])[0]; if (!p) throw new Error('not found'); return { lat: p.latitude, lon: p.longitude, name: p.name }; })
-      .catch(e => { delete placeCache[city]; throw e; });
+      .then(d => { const p = (d.results || [])[0]; if (!p) throw new Error('not found'); return { lat: p.latitude, lon: p.longitude, name: p.name, country: p.country || '' }; })
+      .catch(e => { delete placeCache[key]; throw e; });
   }
-  return placeCache[city];
+  return placeCache[key];
 }
 
 function kmBetween(a, b) {
@@ -204,11 +206,22 @@ function thingsNear(city, place) {
 }
 
 // ---------- The trip plan ----------
-function tripType(km) {
-  if (km < 30) return { kind: 'home', label: 'Home base' };
-  const h = trainHours(km);
-  if (h < 1.4) return { kind: 'day', label: 'Day trip' };
-  if (h < 3.6) return { kind: 'one', label: '1 night' };
+// How to get there from London: train in Great Britain, Eurostar to France/Belgium/Netherlands, otherwise fly.
+function travelFor(g, km) {
+  const cc = ccOf(g);
+  if (km < 30) return { mode: 'home', hours: 0 };
+  if (cc === 'GB' && km < 700) { const h = trainHours(km); return { mode: 'train', hours: h, how: hoursText(h) + ' by train', line: 'Train from London to ' + g.city + ' (' + hoursText(h) + ')' }; }
+  if (['FR', 'BE', 'NL'].includes(cc) && km < 600) {
+    const h = cc === 'NL' ? 4 : km / 165 + 0.3;
+    return { mode: 'eurostar', hours: h, how: hoursText(h) + ' by Eurostar', line: 'Eurostar from London St Pancras to ' + g.city + ' (' + hoursText(h) + ')' };
+  }
+  const f = km / 750 + 0.5;
+  return { mode: 'flight', hours: f + 3, how: hoursText(f) + ' by plane, plus airport time', line: 'Fly from London to ' + g.city + ' (' + hoursText(f) + ' in the air, plus airport time)' };
+}
+function tripType(t, km) {
+  if (t.mode === 'home') return { kind: 'home', label: 'Home base' };
+  if (t.mode === 'train' && t.hours < 1.4) return { kind: 'day', label: 'Day trip' };
+  if (t.hours < 3.6 || (t.mode === 'flight' && km < 1300)) return { kind: 'one', label: '1 night' };
   return { kind: 'two', label: '2 nights' };
 }
 
@@ -216,8 +229,8 @@ function placeName(t) { return t ? t.title : null; }
 
 function buildDays(g, km, things) {
   const show = DAY(g.date);
-  const type = tripType(km).kind;
-  const h = hoursText(trainHours(km));
+  const t = travelFor(g, km);
+  const type = tripType(t, km).kind;
   const showLine = 'The show: ' + g.artist + (g.venue ? ' at ' + g.venue : '') + (g.time ? ' (' + g.time + ')' : '');
   const pick = i => placeName(things[i]);
   const see = (...idx) => { const names = idx.map(pick).filter(Boolean); return names.length ? 'Visit ' + names.join(' and ') : 'Wander the centre and grab food'; };
@@ -227,19 +240,19 @@ function buildDays(g, km, things) {
     L('Afternoon', see(0)), L('Evening', 'Tube or bus to ' + (g.venue || 'the venue')), L('Night', showLine, 'show')
   ] }];
   if (type === 'day') return [{ date: show, items: [
-    L('Midday', 'Train from London to ' + g.city + ' (' + h + ')'),
+    L('Midday', t.line),
     L('Afternoon', see(0, 1)), L('Dinner', 'Eat near ' + (g.venue || 'the venue')),
     L('Evening', showLine, 'show'), L('Late', 'Last train back to London. Check the time before you book')
   ] }];
   if (type === 'one') return [
     { date: show, items: [
-      L('Morning', 'Train from London to ' + g.city + ' (' + h + ')'), L('Afternoon', see(0, 1)),
+      L('Morning', t.line), L('Afternoon', see(0, 1)),
       L('Evening', showLine, 'show'), L('Night', 'Stay near ' + (g.venue || 'the venue'))
     ] },
-    { date: addDays(show, 1), items: [ L('Morning', see(2)), L('Afternoon', (pick(3) ? see(3) + ', then t' : 'T') + 'rain home to London') ] }
+    { date: addDays(show, 1), items: [ L('Morning', see(2)), L('Afternoon', (pick(3) ? see(3) + ', then h' : 'H') + 'ead home to London') ] }
   ];
   return [
-    { date: addDays(show, -1), items: [ L('Morning', 'Train or short flight from London to ' + g.city + ' (' + h + ' by train)'), L('Afternoon', see(0)), L('Night', 'Check in and explore') ] },
+    { date: addDays(show, -1), items: [ L('Morning', t.line), L('Afternoon', see(0)), L('Night', 'Check in and explore') ] },
     { date: show, items: [ L('Daytime', see(1, 2)), L('Evening', showLine, 'show') ] },
     { date: addDays(show, 1), items: [ L('Morning', see(3)), L('Afternoon', 'Head home to London') ] }
   ];
@@ -269,11 +282,12 @@ async function fillTrip(g, box) {
   box.textContent = '';
   box.append(el('p', 'muted', 'Planning your trip to ' + g.city + '…'));
   let place;
-  try { place = await findCity(g.city); }
+  try { place = await findCity(g.city, ccOf(g)); }
   catch (e) { box.textContent = ''; box.append(el('p', 'travel', 'Couldn\'t find ' + g.city + ' on the map right now. Try opening this concert again in a moment.')); box.dataset.loaded = ''; return; }
 
   const km = kmBetween(LONDON, place), mi = Math.round(km * 0.621);
-  const type = tripType(km);
+  const t = travelFor(g, km);
+  const type = tripType(t, km);
   let things = [];
   let thingsFailed = false;
   try { things = await thingsNear(g.city, place); } catch (e) { thingsFailed = true; }
@@ -282,14 +296,18 @@ async function fillTrip(g, box) {
   const travel = el('p', 'travel');
   travel.textContent = type.kind === 'home'
     ? 'This one is in London, so no train needed. Here\'s an easy evening plan.'
-    : 'About ' + mi.toLocaleString() + ' miles from London, ' + hoursText(trainHours(km)) + ' by train. Suggested: ' + type.label.toLowerCase() + '.';
+    : 'About ' + mi.toLocaleString() + ' miles from London, ' + t.how + '. Suggested: ' + type.label.toLowerCase() + '.' + (ccOf(g) !== 'GB' ? ' Bring your passport.' : '');
   box.append(travel);
 
   const actions = el('div', 'actions');
   const link = (text, href, cls) => { const a = el('a', 'act' + (cls ? ' ' + cls : ''), text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
   if (g.link) actions.append(link('Tickets', g.link, 'primary'));
-  const dest = [g.venue, g.city, 'UK'].filter(Boolean).join(', ');
-  actions.append(link(type.kind === 'home' ? 'Directions' : 'Route from London', 'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=' + encodeURIComponent('London, UK') + '&destination=' + encodeURIComponent(dest)));
+  const dest = [g.venue, g.city, ccOf(g) === 'GB' ? 'UK' : place.country].filter(Boolean).join(', ');
+  if (t.mode === 'flight') {
+    const out = buildDays(g, km, [])[0].date;
+    const ymd = out.getFullYear() + '-' + String(out.getMonth() + 1).padStart(2, '0') + '-' + String(out.getDate()).padStart(2, '0');
+    actions.append(link('Flights from London', 'https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights from London to ' + g.city + ' on ' + ymd)));
+  } else actions.append(link(type.kind === 'home' ? 'Directions' : 'Route from London', 'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=' + encodeURIComponent('London, UK') + '&destination=' + encodeURIComponent(dest)));
   if (type.kind === 'one' || type.kind === 'two') actions.append(link('Places to stay nearby', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('hotels near ' + dest)));
   const cal = el('button', 'act', 'Add to calendar');
   cal.type = 'button';
