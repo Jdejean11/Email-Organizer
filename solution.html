@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weekly Email Recap — Jadyn DeJean</title>
+<title>Email Sorter — Jadyn DeJean</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -16,23 +16,24 @@
   .back { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid #000; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; }
   header { display: flex; flex-direction: column; align-items: center; }
   h1 { margin: 0; font-size: clamp(72px, 11vw, 112px); line-height: 1; }
-  .lead { margin: 10px 0 0; font-size: 17px; line-height: 1.5; text-align: center; }
-  .bar { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; border: 3px solid #000; border-top: 0; }
-  .bar .at { font-size: 30px; line-height: 1; }
-  .bar input { flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 18px; color: #000; background: transparent; }
-  .bar input::placeholder { color: #3d2a3a; }
+  .lead { margin: 10px 0 0; font-size: 17px; line-height: 1.5; text-align: center; max-width: 34rem; }
+  form { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  label { font-size: 26px; }
+  textarea { width: 100%; min-height: 300px; padding: 16px 18px; border: 3px solid #000; border-radius: 14px; background: #CDAEC8; color: #000; font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; }
+  textarea::placeholder { color: #3d2a3a; }
+  textarea:focus { outline: none; box-shadow: 0 0 0 3px #fff; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; }
   .btn { min-height: 52px; padding: 0 28px; border: 0; border-radius: 14px; background: #000; color: #fff; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer; }
   .link-btn { min-height: 44px; padding: 0 12px; border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 15px; text-decoration: underline; color: #000; cursor: pointer; }
-  form { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  label { font-size: 24px; }
-  .note { margin: 0; font-size: 14px; }
+  .note { margin: 0; font-size: 14px; line-height: 1.5; text-align: center; }
   .error { margin: 0; font-size: 15px; font-weight: 600; }
-  .mail { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 14px; }
-  .mail-card { border: 3px solid #000; border-radius: 14px; overflow: hidden; background: #CDAEC8; }
-  .mail-head { padding: 14px 22px; border-bottom: 2px solid #000; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-  .mail-body { padding: 24px 22px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-  .mail-body p { margin: 0; font-size: 17px; line-height: 1.6; }
-  .connector { width: 3px; height: 56px; background: #000; margin: -8px 0; }
+  .how { width: 100%; border: 2px solid #000; border-radius: 12px; padding: 4px 16px; font-size: 15px; line-height: 1.55; }
+  .how summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+  .how ol { margin: 0 0 12px; padding-left: 20px; }
+  .how li { display: list-item; padding: 4px 0; }
+  .how code { font-size: 13px; background: rgba(255,255,255,.45); padding: 1px 4px; border-radius: 4px; }
+  .bar { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; border: 3px solid #000; border-radius: 14px; font-size: 17px; }
+  .connector { width: 3px; height: 40px; background: #000; margin: -8px 0; }
   .summary { width: 100%; }
   .summary h2 { margin: 0; padding: 0 8px 6px; font-size: clamp(28px, 4vw, 38px); line-height: 1.1; border-bottom: 3px solid #000; }
   .box { border: 3px solid #000; border-top: 0; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 6px; }
@@ -42,8 +43,8 @@
   .items { margin: 0 0 8px; padding-left: 16px; border-left: 3px solid #000; }
   li { padding: 10px 0; display: flex; flex-direction: column; gap: 2px; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; font-size: 14px; }
-  .subj { font-weight: 600; font-size: 16px; }
-  .snip { font-size: 15px; line-height: 1.5; }
+  .subj { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+  .snip { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
   .important { margin-top: 14px; padding-top: 16px; border-top: 2px dashed #000; display: flex; flex-direction: column; gap: 8px; }
   .important h3 { margin: 0; font-size: 30px; }
   .important p { margin: 0; font-size: 15px; line-height: 1.5; }
@@ -59,60 +60,56 @@
 <body>
 <div class="page">
 <main>
-  <a class="back" href="/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back to home</a>
+  <a class="back" href="./"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back to home</a>
 
   <header>
     <h1 class="hand">email</h1>
     <svg aria-hidden="true" width="340" height="34" viewBox="0 0 340 34" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" style="max-width:100%"><path d="M4 6 C60 40, 110 30, 170 18 S 280 2, 336 16"/></svg>
-    <p class="lead">Enter your email once. Every Sunday you get a note that your recap is ready.</p>
+    <p class="lead">Paste in your unread emails, from any inbox. They get sorted into Gonzaga, Queen Mary, Other and Ads, and the important ones are pulled to the top.</p>
   </header>
 
-  <form id="signup" novalidate>
-    <label class="hand" for="recap-email">Your email</label>
-    <div class="bar">
-      <span class="at hand" aria-hidden="true">@</span>
-      <input id="recap-email" type="email" placeholder="you@zagmail.gonzaga.edu" autocomplete="email">
+  <form id="paste-form" novalidate>
+    <label class="hand" for="paste">Paste your emails here</label>
+    <textarea id="paste" spellcheck="false" placeholder="From: Gonzaga Registrar <registrar@gonzaga.edu>
+Subject: Spring registration opens Friday
+Check your registration time ticket before Friday.
+
+From: Queen Mary Residences <accommodation@qmul.ac.uk>
+Subject: Your room offer
+Accept your room offer by Dec 15. This is urgent."></textarea>
+    <div class="row">
+      <button class="btn" type="submit">Sort my emails</button>
+      <button class="link-btn" type="button" id="sample">Fill in sample emails</button>
     </div>
-    <button class="btn" type="submit" id="start">Start my weekly recap</button>
-    <p class="error" id="error" role="alert" hidden>Please enter a full email address, like name@zagmail.gonzaga.edu.</p>
-    <p class="note" id="status" role="status" aria-live="polite"></p>
-    <p class="note" id="mode-note">You'll sign in with Microsoft. Your emails are read in your browser only and are never stored or sent anywhere.</p>
-    <button class="link-btn" type="button" id="demo">Or try it with sample emails</button>
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="note">Everything is sorted right here in your browser. Nothing you paste is saved or sent anywhere.</p>
+    <details class="how">
+      <summary>How do I copy my emails?</summary>
+      <ol>
+        <li>Open an unread email, select it all (<code>Ctrl</code>+<code>A</code> or <code>⌘</code>+<code>A</code> in the message) and copy it.</li>
+        <li>Paste it in the box. Do the same for the next email, pasting each one below the last.</li>
+        <li>Works best when each email has its sender's address in it, like <code>Name &lt;name@gonzaga.edu&gt;</code> or a <code>From:</code> line. You can also just type <code>From:</code> and <code>Subject:</code> lines yourself.</li>
+        <li>In the Outlook desktop app you can also select several emails in the list and copy them all at once.</li>
+      </ol>
+    </details>
   </form>
 
-  <section class="mail" id="sent" hidden>
-    <p style="margin:0;font-size:17px;line-height:1.6;text-align:center">You're signed up. Every Sunday, <strong class="js-email"></strong> gets this email:</p>
-    <div class="mail-card">
-      <div class="mail-head">
-        <span><strong>From:</strong> Weekly Email Recap</span>
-        <span><strong>To:</strong> <span class="js-email"></span></span>
-        <span><strong>Subject:</strong> Your weekly recap is ready</span>
-      </div>
-      <div class="mail-body">
-        <p>Hi! Your summary for <strong class="js-range"></strong> is ready: <span id="total"></span> emails sorted, <span class="js-imp-count"></span> marked important.</p>
-        <button class="btn" type="button" id="view">View my recap</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="bar" id="email-bar" hidden>
-    <span class="at hand" aria-hidden="true">@</span>
-    <span class="js-email" style="flex:1;min-width:0;font-size:17px;overflow-wrap:anywhere"></span>
-    <button class="link-btn" type="button" id="change">Change</button>
+  <div class="bar" id="result-bar" hidden>
+    <span id="found" style="flex:1;min-width:0"></span>
+    <button class="link-btn" type="button" id="edit">Edit or paste more</button>
   </div>
   <div class="connector" id="connector" aria-hidden="true" hidden></div>
 
-  <section class="summary" id="summary" aria-label="Weekly email summary" hidden>
-    <h2 class="hand">Weekly email summary · <span class="js-range"></span></h2>
-    <p class="note js-source" style="margin:8px 8px 0"></p>
+  <section class="summary" id="summary" aria-label="Sorted emails" hidden tabindex="-1">
+    <h2 class="hand">Your sorted emails</h2>
     <div class="box">
       <div id="categories"></div>
       <div class="important">
         <div style="display:flex;align-items:center;gap:10px">
           <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
-          <h3 class="hand">Important: <span class="js-imp-count"></span></h3>
+          <h3 class="hand">Important: <span id="imp-count"></span></h3>
         </div>
-        <p>Flagged as important, or with "urgent" in the title or contents. These also stay in their category above.</p>
+        <p>Marked high importance, or with "urgent" in the subject or text. These also stay in their category above.</p>
         <ul id="important"></ul>
       </div>
     </div>
@@ -121,69 +118,148 @@
 <footer><div><span class="name">Jadyn DeJean</span><span class="copy">© 2026 Jadyn DeJean. All rights reserved.</span></div></footer>
 </div>
 
-<script src="/config.js"></script>
-<script src="/vendor/msal-browser.min.js"></script>
 <script>
-const SAMPLE_EMAILS = [
-  { from: 'registrar@gonzaga.edu', name: 'Gonzaga Registrar', day: 'Mon, Dec 7', subject: 'Spring registration opens Friday', body: 'Check your registration time ticket before Friday.', flagged: false },
-  { from: 'bmis235@gonzaga.edu', name: 'BMIS 235', day: 'Tue, Dec 8', subject: 'URGENT: Final project due date moved', body: 'Final presentations now start Thursday.', flagged: false },
-  { from: 'housing@gonzaga.edu', name: 'Gonzaga Housing', day: 'Wed, Dec 9', subject: 'Winter break move-out checklist', body: 'Rooms must be checked out by Dec 18.', flagged: true },
-  { from: 'library@gonzaga.edu', name: 'Foley Library', day: 'Thu, Dec 10', subject: 'Extended hours for finals week', body: 'Open until 2 a.m. through Dec 17.', flagged: false },
-  { from: 'studyabroad@qmul.ac.uk', name: 'Queen Mary Study Abroad', day: 'Mon, Dec 7', subject: 'Arrival information for January', body: 'Orientation starts Jan 11. Please confirm your arrival date.', flagged: true },
-  { from: 'accommodation@qmul.ac.uk', name: 'Queen Mary Residences', day: 'Thu, Dec 10', subject: 'Your room offer', body: 'Accept your room offer by Dec 15. This is urgent.', flagged: false },
-  { from: 'modules@qmul.ac.uk', name: 'Queen Mary Modules', day: 'Fri, Dec 11', subject: 'Module selection confirmed', body: 'Your spring modules have been confirmed.', flagged: false },
-  { from: 'deals@shopnow.com', name: 'ShopNow', day: 'Sun, Dec 6', subject: '40% off everything this weekend', body: 'Our biggest sale of the year. Unsubscribe anytime.', ad: true },
-  { from: 'promo@streamplus.com', name: 'StreamPlus', day: 'Wed, Dec 9', subject: 'Your free trial deal ends soon', body: 'Upgrade now and save. Unsubscribe here.', ad: true },
-  { from: 'winner@prize-alerts.biz', name: 'Prize Alerts', day: 'Fri, Dec 11', subject: 'You are a winner! Claim now', body: 'Click to claim your prize.', ad: true },
-  { from: 'noreply@bank.example.com', name: 'Your bank', day: 'Tue, Dec 8', subject: 'Your monthly statement is ready', body: 'View your statement online.', flagged: false },
-  { from: 'friend@gmail.com', name: 'A friend', day: 'Sat, Dec 12', subject: 'Dinner before break?', body: 'Are you free Tuesday night?', flagged: false },
-  { from: 'noreply@airline.example.com', name: 'Airline', day: 'Thu, Dec 10', subject: 'Check in for your flight', body: 'Urgent: check in closes 24 hours before departure.', flagged: false }
-];
+// ---------- Reading pasted text into emails ----------
+const ADDR = /[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+const HEADER = /^\s*(from|sent|date|to|cc|bcc|subject|importance|received)\s*:\s*(.*)$/i;
+const DATE_LINE = /^(?=.{0,45}$)\s*((mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+\S*\d.*|\d{1,2}\/\d{1,2}(\/\d{2,4})?(\s.*)?|\d{1,2}:\d{2}\s*(am|pm)?|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(,?\s+\d{4})?(\s.*)?|yesterday.*|today.*)\s*$/i;
 
+// A line that starts a new email: a "From:" line, "Name <address>", or an address on its own.
+function isAnchor(line) {
+  if (/^\s*from\s*:/i.test(line)) return true;
+  if (HEADER.test(line)) return false;
+  return /^[^:<>]{0,80}<\s*[^<>\s]+@[^<>\s]+\s*>\s*$/.test(line) || /^\s*[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}\s*$/.test(line);
+}
+
+function parseSender(text) {
+  const m = ADDR.exec(text || '');
+  const address = m ? m[0].toLowerCase() : '';
+  let name = (text || '').replace(/^\s*from\s*:\s*/i, '').replace(/<[^>]*>/g, '').replace(ADDR, '').replace(/["'\[\]()]/g, '').trim();
+  return { address, name: name || address };
+}
+
+function parseEmails(raw) {
+  const lines = raw.replace(/\r\n?/g, '\n').split('\n');
+  const anchors = lines.map((l, i) => isAnchor(l) ? i : -1).filter(i => i >= 0);
+  if (anchors.length) return parseAnchored(lines, anchors);
+  if (lines.filter(l => l.includes('\t')).length >= 2) return parseTable(lines);
+  return parseParagraphs(lines);
+}
+
+function parseAnchored(lines, anchors) {
+  const emails = [];
+  const used = new Set(); // lines claimed as the subject of the email below them
+  // Without a "From:" line (e.g. copied from an open email in Outlook), the subject is the line above the sender.
+  const subjectAbove = anchors.map((a, k) => {
+    if (/^\s*from\s*:/i.test(lines[a])) return -1;
+    const floor = k ? anchors[k - 1] : -1;
+    for (let i = a - 1; i > floor; i--) {
+      const t = lines[i].trim();
+      if (!t) continue;
+      if (/^[A-Z]{1,3}$/.test(t)) continue; // avatar initials like "GR"
+      if (DATE_LINE.test(t) || HEADER.test(t)) return -1;
+      return i;
+    }
+    return -1;
+  });
+  subjectAbove.forEach(i => { if (i >= 0) used.add(i); });
+
+  anchors.forEach((a, k) => {
+    const end = k + 1 < anchors.length ? anchors[k + 1] : lines.length;
+    const m = { flagged: false, subject: '', day: '' };
+    Object.assign(m, parseSender(lines[a]));
+    if (subjectAbove[k] >= 0) m.subject = lines[subjectAbove[k]].trim();
+    const body = [];
+    let inHeaders = true;
+    for (let i = a + 1; i < end; i++) {
+      if (used.has(i)) continue;
+      const line = lines[i];
+      const h = inHeaders && HEADER.exec(line);
+      if (h) {
+        const key = h[1].toLowerCase(), val = h[2].trim();
+        if (key === 'subject' && !m.subject) m.subject = val;
+        else if ((key === 'sent' || key === 'date' || key === 'received') && !m.day) m.day = val;
+        else if (key === 'importance' && /high/i.test(val)) m.flagged = true;
+        continue;
+      }
+      if (inHeaders && !m.day && DATE_LINE.test(line)) { m.day = line.trim(); continue; }
+      if (inHeaders && /^[A-Z]{1,3}$/.test(line.trim())) continue;
+      if (line.trim()) inHeaders = false;
+      if (!inHeaders) body.push(line);
+    }
+    m.body = body.join(' ').replace(/\s+/g, ' ').trim();
+    if (!m.subject) { m.subject = m.body.slice(0, 80); }
+    emails.push(m);
+  });
+  return emails;
+}
+
+// Rows copied from the Outlook desktop message list or a spreadsheet (tab-separated).
+function parseTable(lines) {
+  const rows = lines.filter(l => l.trim()).map(l => l.split('\t').map(c => c.trim()));
+  const head = rows[0].map(c => c.toLowerCase());
+  const col = name => head.findIndex(c => c.includes(name));
+  let from = col('from'), subj = col('subject'), date = col('received');
+  if (date < 0) date = col('date');
+  const body = col('preview');
+  const hasHead = from >= 0 || subj >= 0;
+  if (!hasHead) { from = 0; subj = 1; date = 2; }
+  return rows.slice(hasHead ? 1 : 0).map(r => Object.assign(parseSender(r[from] || ''), {
+    subject: r[subj] || '(no subject)',
+    day: date >= 0 ? (r[date] || '') : '',
+    body: body >= 0 ? (r[body] || '') : '',
+    flagged: r.some(c => /^high$/i.test(c))
+  }));
+}
+
+// Last resort: each paragraph is one email, first line is the subject.
+function parseParagraphs(lines) {
+  return lines.join('\n').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+    const [first, ...rest] = p.split('\n');
+    return { address: '', name: 'Unknown sender', subject: first.trim(), day: '', body: rest.join(' ').replace(/\s+/g, ' ').trim(), flagged: false };
+  });
+}
+
+// ---------- Sorting ----------
 function categoryOf(m) {
-  const addr = (m.from || '').toLowerCase();
-  if (addr.endsWith('gonzaga.edu')) return 'Gonzaga';
-  if (addr.endsWith('qmul.ac.uk')) return 'Queen Mary';
+  const domain = (m.address.split('@')[1] || '');
+  const who = (m.name + ' ' + m.address).toLowerCase();
+  if (/(^|\.)gonzaga\.edu$/.test(domain) || /gonzaga/.test(who)) return 'Gonzaga';
+  if (/(^|\.)qmul\.ac\.uk$/.test(domain) || /queen mary|qmul/.test(who)) return 'Queen Mary';
   const text = (m.subject + ' ' + m.body).toLowerCase();
-  if (m.ad || /% off|\bsale\b|\bdeals?\b|promo|winner|unsubscribe/.test(text)) return 'Ads / spam';
+  if (/% off|\bsale\b|\bdeals?\b|promo|winner|unsubscribe|limited time|free trial/.test(text)) return 'Ads / spam';
   return 'Other';
 }
 function importantReason(m) {
-  if (m.flagged) return 'Flagged important';
+  if (m.flagged) return 'High importance';
   if (/urgent/i.test(m.subject) || /urgent/i.test(m.body)) return 'Says "urgent"';
   return null;
 }
 
+// ---------- Showing the results ----------
 const ORDER = ['Gonzaga', 'Queen Mary', 'Other', 'Ads / spam'];
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const setAll = (cls, text) => document.querySelectorAll(cls).forEach(n => n.textContent = text);
-
-let sorted = [];
-let currentEmail = '';
 
 function emailItem(m, metaLeft, metaRight, withSnippet) {
   const li = el('li');
   const meta = el('div', 'meta');
   meta.append(el('span', null, metaLeft), el('span', null, metaRight));
   li.append(meta, el('span', 'subj', m.subject || '(no subject)'));
-  if (withSnippet && m.body) li.append(el('span', 'snip', m.body));
+  if (withSnippet && m.body) li.append(el('span', 'snip', m.body.length > 180 ? m.body.slice(0, 180) + '…' : m.body));
   return li;
 }
 
-function load(emails, rangeLabel, sourceNote) {
-  sorted = emails.map(m => ({ ...m, category: categoryOf(m), reason: importantReason(m) }));
-  const important = sorted.filter(m => m.reason);
-  setAll('.js-range', rangeLabel);
-  setAll('.js-imp-count', important.length);
-  setAll('.js-source', sourceNote);
-  $('total').textContent = sorted.length;
+function render(emails) {
+  const sorted = emails.map(m => ({ ...m, category: categoryOf(m), reason: importantReason(m) }));
+  const important = sorted.filter(m => m.reason && m.category !== 'Ads / spam');
+  $('found').textContent = sorted.length + (sorted.length === 1 ? ' email sorted, ' : ' emails sorted, ') + important.length + ' important.';
+  $('imp-count').textContent = important.length;
 
   const wrap = $('categories');
   wrap.textContent = '';
   ORDER.forEach((name, i) => {
     const items = sorted.filter(m => m.category === name);
-    const block = el('div');
     const btn = el('button', 'cat-btn hand');
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
@@ -193,148 +269,92 @@ function load(emails, rangeLabel, sourceNote) {
     const list = el('ul', 'items');
     list.id = 'cat-' + i;
     list.hidden = true;
-    items.forEach(m => list.append(emailItem(m, m.name || m.from, m.day, true)));
-    if (!items.length) list.append(el('li', 'snip', 'Nothing here this week.'));
+    items.forEach(m => list.append(emailItem(m, m.name || m.address || 'Unknown sender', m.day, true)));
+    if (!items.length) list.append(el('li', 'snip', 'Nothing here.'));
     btn.addEventListener('click', () => {
       const open = list.hidden;
       list.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
       btn.querySelector('.chev path').setAttribute('d', open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6');
     });
+    const block = el('div');
     block.append(btn, list);
     wrap.append(block);
   });
+
   const imp = $('important');
   imp.textContent = '';
-  important.forEach(m => imp.append(emailItem(m, (m.name || m.from) + ' · ' + m.category, m.reason, false)));
-  if (!important.length) imp.append(el('li', 'snip', 'Nothing marked important this week.'));
+  important.forEach(m => imp.append(emailItem(m, (m.name || m.address) + ' · ' + m.category, m.reason, false)));
+  if (!important.length) imp.append(el('li', 'snip', 'Nothing marked important.'));
 }
 
-function show(step) {
-  setAll('.js-email', currentEmail);
-  $('signup').hidden = step !== 'signup';
-  $('sent').hidden = step !== 'sent';
-  ['email-bar', 'connector', 'summary'].forEach(id => $(id).hidden = step !== 'summary');
+function show(results) {
+  $('paste-form').hidden = results;
+  ['result-bar', 'connector', 'summary'].forEach(id => $(id).hidden = !results);
+  if (results) $('summary').focus({ preventScroll: true });
 }
 
-// ---- The week: last full Sunday → Saturday, in this browser's time zone ----
-function lastWeek() {
-  const now = new Date();
-  const thisSunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-  const start = new Date(thisSunday); start.setDate(start.getDate() - 7);
-  const endSat = new Date(thisSunday); endSat.setDate(endSat.getDate() - 1);
-  const fmt = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-  return { start, end: thisSunday, label: fmt(start) + ' → ' + fmt(endSat) };
-}
+const SAMPLE = `From: Gonzaga Registrar <registrar@gonzaga.edu>
+Sent: Mon, Dec 7
+Subject: Spring registration opens Friday
+Check your registration time ticket before Friday.
 
-// ---- Microsoft sign-in and Outlook mail (Microsoft Graph) ----
-const CLIENT_ID = (window.RECAP_CONFIG && window.RECAP_CONFIG.clientId || '').trim();
-const SCOPES = ['User.Read', 'Mail.Read'];
-let msalApp = null;
+From: BMIS 235 <bmis235@gonzaga.edu>
+Sent: Tue, Dec 8
+Subject: URGENT: Final project due date moved
+Final presentations now start Thursday.
 
-async function getMsal() {
-  if (msalApp) return msalApp;
-  msalApp = new msal.PublicClientApplication({
-    auth: {
-      clientId: CLIENT_ID,
-      authority: 'https://login.microsoftonline.com/common',
-      redirectUri: window.location.origin + '/auth-redirect.html'
-    },
-    cache: { cacheLocation: 'sessionStorage' }
-  });
-  await msalApp.initialize();
-  return msalApp;
-}
+From: Gonzaga Housing <housing@gonzaga.edu>
+Sent: Wed, Dec 9
+Importance: High
+Subject: Winter break move-out checklist
+Rooms must be checked out by Dec 18.
 
-async function getToken(loginHint) {
-  const app = await getMsal();
-  const account = app.getAllAccounts().find(a => (a.username || '').toLowerCase() === loginHint.toLowerCase());
-  if (account) {
-    try { return (await app.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; } catch (e) { /* fall through to popup */ }
-  }
-  const res = await app.acquireTokenPopup({ scopes: SCOPES, loginHint, prompt: 'select_account' });
-  return res.accessToken;
-}
+From: Queen Mary Study Abroad <studyabroad@qmul.ac.uk>
+Sent: Mon, Dec 7
+Importance: High
+Subject: Arrival information for January
+Orientation starts Jan 11. Please confirm your arrival date.
 
-async function graph(token, url) {
-  const r = await fetch(url.startsWith('http') ? url : 'https://graph.microsoft.com/v1.0' + url, { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw new Error('Microsoft Graph returned ' + r.status);
-  return r.json();
-}
+From: Queen Mary Residences <accommodation@qmul.ac.uk>
+Sent: Thu, Dec 10
+Subject: Your room offer
+Accept your room offer by Dec 15. This is urgent.
 
-async function fetchWeek(token, week) {
-  let junkId = null;
-  try { junkId = (await graph(token, '/me/mailFolders/junkemail?$select=id')).id; } catch (e) { /* no junk folder */ }
-  const filter = `receivedDateTime ge ${week.start.toISOString()} and receivedDateTime lt ${week.end.toISOString()}`;
-  let url = '/me/messages?$filter=' + encodeURIComponent(filter) +
-    '&$select=subject,from,receivedDateTime,importance,flag,bodyPreview,parentFolderId,isDraft' +
-    '&$orderby=receivedDateTime desc&$top=100';
-  const out = [];
-  while (url && out.length < 1000) {
-    const page = await graph(token, url);
-    for (const m of page.value) {
-      if (m.isDraft) continue;
-      const addr = m.from && m.from.emailAddress ? m.from.emailAddress : {};
-      out.push({
-        from: addr.address || '',
-        name: addr.name || addr.address || 'Unknown sender',
-        day: new Date(m.receivedDateTime).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
-        subject: m.subject || '',
-        body: m.bodyPreview || '',
-        flagged: m.importance === 'high' || (m.flag && m.flag.flagStatus === 'flagged'),
-        ad: junkId !== null && m.parentFolderId === junkId
-      });
-    }
-    url = page['@odata.nextLink'] || null;
-  }
-  return out;
-}
+From: ShopNow <deals@shopnow.com>
+Sent: Sun, Dec 6
+Subject: 40% off everything this weekend
+Our biggest sale of the year. Unsubscribe anytime.
 
-function status(text) { $('status').textContent = text; }
+From: Prize Alerts <winner@prize-alerts.biz>
+Sent: Fri, Dec 11
+Subject: You are a winner! Claim now
+Click to claim your prize.
 
-// ---- Wire up the page ----
-const DEMO_RANGE = 'Sun, Dec 6 → Sat, Dec 12';
-function runDemo(email) {
-  currentEmail = email || 'you@zagmail.gonzaga.edu';
-  load(SAMPLE_EMAILS, DEMO_RANGE, 'Sample emails, not a real inbox.');
-  show('sent');
-}
+From: A friend <friend@gmail.com>
+Sent: Sat, Dec 12
+Subject: Dinner before break?
+Are you free Tuesday night?
 
-if (!CLIENT_ID) {
-  $('mode-note').textContent = 'Real sign-in isn\'t set up yet, so this runs with sample emails.';
-  $('demo').hidden = true;
-}
+From: Airline <noreply@airline.example.com>
+Sent: Thu, Dec 10
+Subject: Check in for your flight
+Urgent: check in closes 24 hours before departure.`;
 
-$('signup').addEventListener('submit', async e => {
+$('paste-form').addEventListener('submit', e => {
   e.preventDefault();
-  const v = $('recap-email').value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('error').hidden = false; return; }
+  const text = $('paste').value;
+  if (!text.trim()) { $('error').textContent = 'Paste at least one email first.'; $('error').hidden = false; return; }
+  const emails = parseEmails(text);
+  if (!emails.length) { $('error').textContent = 'Couldn\'t find any emails in that text. Open "How do I copy my emails?" below for tips.'; $('error').hidden = false; return; }
   $('error').hidden = true;
-  if (!CLIENT_ID) { runDemo(v); return; }
-  const btn = $('start');
-  btn.disabled = true;
-  try {
-    status('Signing in with Microsoft…');
-    const token = await getToken(v);
-    const week = lastWeek();
-    status('Reading last week\'s emails…');
-    const emails = await fetchWeek(token, week);
-    currentEmail = v;
-    load(emails, week.label, 'From your Outlook inbox. Read in your browser only, never stored.');
-    status('');
-    show('sent');
-  } catch (err) {
-    console.error(err);
-    status('Couldn\'t get your emails: ' + (err.errorMessage || err.message || 'sign-in was cancelled') + '. You can try again, or use the sample emails.');
-  } finally {
-    btn.disabled = false;
-  }
+  render(emails);
+  show(true);
 });
-$('recap-email').addEventListener('input', () => { $('error').hidden = true; });
-$('demo').addEventListener('click', () => runDemo($('recap-email').value.trim()));
-$('view').addEventListener('click', () => show('summary'));
-$('change').addEventListener('click', () => { $('recap-email').value = ''; currentEmail = ''; status(''); show('signup'); $('recap-email').focus(); });
-show('signup');
+$('paste').addEventListener('input', () => { $('error').hidden = true; });
+$('sample').addEventListener('click', () => { $('paste').value = SAMPLE; $('error').hidden = true; $('paste').focus(); });
+$('edit').addEventListener('click', () => { show(false); $('paste').focus(); });
+show(false);
 </script>
 </body>
 </html>
