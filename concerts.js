@@ -14,3 +14,15 @@ window.CONCERTS = [
   { artist: "Dominic Fike", city: "Brussels", country: "BE", venue: "", date: "2027-02-10", time: "18:30", link: "https://www.ticketmaster.be/event/comedy-tragedy-parody-dominic-fike-in-europe-tickets/896471594" },
   { artist: "Malcolm Todd", city: "Dublin", country: "IE", venue: "3Arena", date: "2027-02-24", link: "https://www.ticketmaster.ie/malcolm-todd-do-that-again-tour-dublin-24-02-2027/event/180065239B051922" }
 ];
+
+// My own picks for a city's trip plans. "add" places come first in the plan;
+// "hide" removes a kind of place (e.g. "Theatre", "Church") or a place by its exact name.
+window.CITY_PLACES = {
+  Dublin: {
+    add: [
+      { title: "Guinness Storehouse", wiki: "Guinness Storehouse", kind: "Brewery" },
+      { title: "The Black Forge Inn", kind: "Pub", desc: "Pub in Dublin" }
+    ],
+    hide: ["Theatre", "Church", "National Concert Hall"]
+  }
+};

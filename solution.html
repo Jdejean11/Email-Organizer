@@ -117,7 +117,7 @@
         <label><input type="checkbox" id="weekends"> Weekends only</label>
       </div>
       <div id="list"></div>
-      <p class="muted">Places and descriptions from Wikipedia. Travel times are rough estimates, so check before you book.</p>
+      <p class="muted">Places from my own picks and from Wikipedia. Travel times are rough estimates, so check before you book.</p>
     </section>
   </main>
 
@@ -186,9 +186,14 @@ function thingsNear(city, place) {
     const base = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
     const geo = await fetch(base + 'action=query&list=geosearch&gsradius=10000&gslimit=80&gscoord=' + place.lat + '%7C' + place.lon);
     if (!geo.ok) throw new Error('wikipedia');
-    const hits = (((await geo.json()).query || {}).geosearch || []).slice(0, 50);
-    if (!hits.length) return [];
-    const det = await fetch(base + 'action=query&prop=description%7Cpageimages&piprop=thumbnail&pithumbsize=200&titles=' + encodeURIComponent(hits.map(h => h.title).join('|')));
+    const hits = (((await geo.json()).query || {}).geosearch || []).slice(0, 45);
+    // My own picks for this city (from concerts.js): added first, and some places hidden.
+    const mine = (window.CITY_PLACES || {})[city] || {};
+    const hide = (mine.hide || []).map(x => x.toLowerCase());
+    const adds = mine.add || [];
+    const wikiAdds = adds.filter(a => a.wiki).map(a => a.wiki);
+    if (!hits.length && !adds.length) return [];
+    const det = await fetch(base + 'action=query&prop=description%7Cpageimages&piprop=thumbnail&pithumbsize=200&titles=' + encodeURIComponent(hits.map(h => h.title).concat(wikiAdds).join('|')));
     const pages = (((await det.json()).query || {}).pages) || [];
     const byTitle = Object.fromEntries(pages.map(p => [p.title, p]));
     const out = [];
@@ -198,9 +203,16 @@ function thingsNear(city, place) {
       const text = h.title + ' ' + (p.description || '');
       if (NOT_THINGS.test(text)) return;
       const kind = KINDS.find(([, re]) => re.test(text));
-      if (kind) out.push({ title: h.title, desc: p.description || '', kind: kind[0], img: p.thumbnail && p.thumbnail.source, rank: i - (p.thumbnail ? 20 : 0) });
+      if (!kind || hide.includes(kind[0].toLowerCase()) || hide.includes(h.title.toLowerCase())) return;
+      if (adds.some(a => (a.wiki || a.title).toLowerCase() === h.title.toLowerCase())) return;
+      out.push({ title: h.title, desc: p.description || '', kind: kind[0], img: p.thumbnail && p.thumbnail.source, rank: i - (p.thumbnail ? 20 : 0) });
     });
-    return out.sort((a, b) => a.rank - b.rank).slice(0, 8);
+    const picked = adds.map(a => {
+      const wp = a.wiki && byTitle[a.wiki];
+      return { title: a.title, desc: a.desc || (wp && wp.description) || '', kind: a.kind || 'My pick', img: wp && wp.thumbnail && wp.thumbnail.source,
+        url: a.link || (a.wiki ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(a.wiki.replace(/ /g, '_')) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a.title + ', ' + city)) };
+    });
+    return picked.concat(out.sort((a, b) => a.rank - b.rank)).slice(0, 8);
   })().catch(e => { delete thingsCache[city]; throw e; });
   return thingsCache[city];
 }
@@ -350,7 +362,7 @@ async function fillTrip(g, box) {
       if (t.img) { const img = el('img'); img.src = t.img; img.alt = ''; img.loading = 'lazy'; li.append(img); } else li.append(el('div', 'ph'));
       const b = el('div', 't');
       b.append(el('span', 'kind', t.kind));
-      const a = el('a', null, t.title); a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.title.replace(/ /g, '_')); a.target = '_blank'; a.rel = 'noopener';
+      const a = el('a', null, t.title); a.href = t.url || 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.title.replace(/ /g, '_')); a.target = '_blank'; a.rel = 'noopener';
       b.append(a);
       if (t.desc) b.append(el('span', 'd', t.desc.charAt(0).toUpperCase() + t.desc.slice(1)));
       li.append(b); ul.append(li);
