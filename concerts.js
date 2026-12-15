@@ -18,12 +18,14 @@ window.CONCERTS = [
 
 // My own picks for a city's trip plans. "add" places come first in the plan;
 // "hide" removes a kind of place (e.g. "Theatre", "Church") or a place by its exact name.
+// "swapDays: true" puts the "add" places on day 2 instead of day 1.
 window.CITY_PLACES = {
   Dublin: {
     add: [
       { title: "Guinness Storehouse", wiki: "Guinness Storehouse", kind: "Brewery" },
       { title: "The Black Forge Inn", kind: "Pub", desc: "Pub in Dublin" }
     ],
-    hide: ["Theatre", "Church", "National Concert Hall"]
+    hide: ["Theatre", "Church", "National Concert Hall"],
+    swapDays: true   // other sights on day 1, my picks above on day 2
   }
 };

@@ -129,7 +129,7 @@
   </footer>
 </div>
 
-<script src="concerts.js?v=2026-12-15b"></script>
+<script src="concerts.js?v=2026-12-15c"></script>
 <script>
 const LONDON = { lat: 51.5072, lon: -0.1276 };
 const $ = id => document.getElementById(id);
@@ -258,13 +258,18 @@ function buildDays(g, km, things, place) {
     L('Afternoon', see(0, 1)), L('Dinner', 'Eat near ' + (g.venue || 'the venue')),
     L('Evening', showLine, 'show'), L('Late', 'Last train back to London. Check the time before you book')
   ] }];
-  if (type === 'one') return [
-    { date: show, items: [
-      L('Morning', t.line), L('Afternoon', see(0, 1)),
-      L('Evening', showLine, 'show'), L('Night', 'Stay near ' + (g.venue || 'the venue'))
-    ] },
-    { date: addDays(show, 1), items: [ L('Morning', see(2)), L('Afternoon', (pick(3) ? see(3) + ', then h' : 'H') + 'ead home to London') ] }
-  ];
+  if (type === 'one') {
+    // "swapDays" in CITY_PLACES: do the other sights on day 1 and my own picks on day 2.
+    const swap = ((window.CITY_PLACES || {})[g.city] || {}).swapDays;
+    const [d1, d2a, d2b] = swap ? [[2, 3], [0], 1] : [[0, 1], [2], 3];
+    return [
+      { date: show, items: [
+        L('Morning', t.line), L('Afternoon', see(...d1)),
+        L('Evening', showLine, 'show'), L('Night', 'Stay near ' + (g.venue || 'the venue'))
+      ] },
+      { date: addDays(show, 1), items: [ L('Morning', see(...d2a)), L('Afternoon', (pick(d2b) ? see(d2b) + ', then h' : 'H') + 'ead home to London') ] }
+    ];
+  }
   return [
     { date: addDays(show, -1), items: [ L('Morning', t.line), L('Afternoon', see(0)), L('Night', 'Check in and explore') ] },
     { date: show, items: [ L('Daytime', see(1, 2)), L('Evening', showLine, 'show') ] },
