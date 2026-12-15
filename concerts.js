@@ -1,3 +1,4 @@
+// After editing this file, change the "?v=" date in solution.html so browsers load the new version.
 // The concerts I want to go to. One line per concert, in any order (the page sorts them by date).
 //   artist: who's playing
 //   city:   the town or city (used to plan the trip and find things to do)
