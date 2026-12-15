@@ -121,21 +121,21 @@
     <section class="panel" aria-labelledby="solution-title">
       <p class="kicker">Card 1 · The solution</p>
       <h1 id="solution-title" class="slide-title">Concert Trip Planner</h1>
-      <p class="intro">Home base is London. Type in a place to see every concert there through June 2027, then turn it into a weekend trip.</p>
+      <p class="intro">Home base is London. Type in a UK city to see every gig there through June 2027, then turn it into a weekend trip.</p>
 
       <form id="search-form" novalidate>
         <label class="step" for="place"><span>1.</span> Where do you want to go?</label>
         <div class="search">
-          <input id="place" type="text" placeholder="Type a city, like Paris or Manchester" autocomplete="off" spellcheck="false">
+          <input id="place" type="text" placeholder="Type a UK city, like Manchester or Glasgow" autocomplete="off" spellcheck="false">
           <button class="btn" type="submit" id="go">Find concerts</button>
         </div>
         <div class="picks"><span>Try:</span>
-          <button class="chip" type="button">Paris</button>
-          <button class="chip" type="button">Amsterdam</button>
           <button class="chip" type="button">Manchester</button>
-          <button class="chip" type="button">Dublin</button>
-          <button class="chip" type="button">Berlin</button>
-          <button class="chip" type="button">Barcelona</button>
+          <button class="chip" type="button">Liverpool</button>
+          <button class="chip" type="button">Brighton</button>
+          <button class="chip" type="button">Bristol</button>
+          <button class="chip" type="button">Edinburgh</button>
+          <button class="chip" type="button">Glasgow</button>
         </div>
         <p class="error" id="error" role="alert" hidden></p>
         <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -147,7 +147,7 @@
           <p class="sub" id="res-sub"></p>
         </div>
         <p class="other-places" id="other-places" hidden></p>
-        <p class="sample-note" id="sample-note" hidden>These are <strong>made-up sample concerts</strong>, because the live concert search isn't connected yet. Add a free Ticketmaster key to <code>config.js</code> to see real ones. The weekend-trip ideas below are real.</p>
+        <p class="sample-note" id="sample-note" hidden>These are <strong>made-up sample concerts</strong>, because the live concert search isn't connected yet. Add a free Skiddle key to <code>config.js</code> to see real ones. The weekend-trip ideas below are real.</p>
 
         <details class="trip" id="trip">
           <summary>
@@ -168,6 +168,7 @@
           <label class="check"><input type="checkbox" id="weekends"> Weekends only (Fri–Sun)</label>
         </div>
         <div id="months"></div>
+        <p class="credit" id="tm-credit" hidden>Concert listings from <a href="https://www.skiddle.com" target="_blank" rel="noopener">Skiddle</a>.</p>
       </section>
     </section>
   </main>
@@ -182,7 +183,7 @@
 
 <script src="config.js"></script>
 <script>
-const KEY = ((window.CONCERT_CONFIG && window.CONCERT_CONFIG.ticketmasterKey) || '').trim();
+const KEY = ((window.CONCERT_CONFIG && window.CONCERT_CONFIG.skiddleKey) || '').trim();
 const LONDON = { lat: 51.5072, lon: -0.1276 };
 const END_LABEL = 'June 30, 2027';
 const END_ISO = '2027-06-30T23:59:59Z';
@@ -195,7 +196,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function findPlaces(query) {
   const [name, ...rest] = query.split(',').map(s => s.trim());
   const hint = rest.join(' ').toLowerCase();
-  const url = 'https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=' + encodeURIComponent(name);
+  const url = 'https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&countryCode=GB&name=' + encodeURIComponent(name);
   const r = await fetch(url);
   if (!r.ok) throw new Error('place search failed');
   let list = ((await r.json()).results || []).map(p => ({
@@ -218,66 +219,53 @@ function travelNote(place) {
   const km = kmBetween(LONDON, place);
   const mi = Math.round(km * 0.621);
   if (km < 30) return 'This is home base. No travel needed, so here\'s what\'s around London.';
-  const dist = 'About ' + km.toLocaleString() + ' km (' + mi.toLocaleString() + ' miles) from London. ';
-  if (km < 120) return dist + 'Close enough for a day trip by train.';
-  if (km < 650) return dist + 'An easy weekend by train or coach' + (place.cc && place.cc !== 'GB' ? ', or a short flight. Bring your passport.' : '.');
-  if (km < 2500) return dist + 'A short flight from London' + (place.cc === 'GB' ? '.' : '. Bring your passport.');
-  return dist + 'That\'s a long-haul flight, so plan for more than a weekend.';
+  const hours = km / 140 + 0.3; // rough UK train time from London
+  const half = Math.max(1, Math.round(hours * 2) / 2);
+  const time = hours < 0.7 ? 'under an hour' : 'roughly ' + String(half).replace('.5', '½') + (half === 1 ? ' hour' : ' hours');
+  const dist = 'About ' + mi.toLocaleString() + ' miles (' + km.toLocaleString() + ' km) from London, ' + time + ' by train. ';
+  if (km < 120) return dist + 'Close enough for a day trip.';
+  if (km < 450) return dist + 'An easy weekend away.';
+  return dist + 'Worth a full weekend, or a short flight from London.';
 }
 
-// ---------- Concerts (Ticketmaster Discovery API) ----------
-function geohash(lat, lon, len) {
-  const B32 = '0123456789bcdefghjkmnpqrstuvwxyz';
-  let latR = [-90, 90], lonR = [-180, 180], bit = 0, ch = 0, even = true, out = '';
-  while (out.length < len) {
-    const r = even ? lonR : latR, v = even ? lon : lat, mid = (r[0] + r[1]) / 2;
-    if (v >= mid) { ch = (ch << 1) | 1; r[0] = mid; } else { ch = ch << 1; r[1] = mid; }
-    even = !even;
-    if (++bit === 5) { out += B32[ch]; bit = 0; ch = 0; }
-  }
-  return out;
-}
-
+// ---------- Concerts (Skiddle API, UK only) ----------
 const SKIP = /\b(vip|package|parking|upgrade|hospitality|add-?on|voucher|gift card|fast ?track|cloakroom)\b/i;
 
 async function fetchConcerts(place) {
-  const start = new Date().toISOString().slice(0, 19) + 'Z';
+  const today = new Date().toISOString().slice(0, 10);
   const out = [], seen = new Set();
   for (let page = 0; page < 5; page++) {
     const params = new URLSearchParams({
-      apikey: KEY, classificationName: 'music', geoPoint: geohash(place.lat, place.lon, 7),
-      radius: '30', unit: 'km', startDateTime: start, endDateTime: END_ISO,
-      sort: 'date,asc', size: '200', page: String(page), locale: '*'
+      api_key: KEY, latitude: String(place.lat), longitude: String(place.lon), radius: '15',
+      eventcode: 'LIVE', minDate: today, maxDate: '2027-06-30', order: 'date',
+      limit: '100', offset: String(page * 100)
     });
-    let r = await fetch('https://app.ticketmaster.com/discovery/v2/events.json?' + params);
-    if (r.status === 429) { await sleep(1200); r = await fetch('https://app.ticketmaster.com/discovery/v2/events.json?' + params); }
-    if (r.status === 401) throw new Error('The Ticketmaster key in config.js was not accepted.');
-    if (!r.ok) throw new Error('Ticketmaster returned an error (' + r.status + ').');
+    const r = await fetch('https://www.skiddle.com/api/v1/events/search/?' + params);
+    if (r.status === 401 || r.status === 403) throw new Error('The Skiddle key in config.js was not accepted.');
+    if (!r.ok) throw new Error('Skiddle returned an error (' + r.status + ').');
     const data = await r.json();
-    for (const e of (data._embedded && data._embedded.events) || []) {
-      const s = (e.dates && e.dates.start) || {};
-      const status = e.dates && e.dates.status && e.dates.status.code;
-      if (!s.localDate || status === 'cancelled' || SKIP.test(e.name || '')) continue;
-      const venue = (e._embedded && e._embedded.venues && e._embedded.venues[0]) || {};
-      const key = (e.name + '|' + s.localDate + '|' + venue.name).toLowerCase();
+    if (data.error && String(data.error) !== '0') throw new Error('Skiddle said: ' + (data.errormessage || 'the key in config.js was not accepted') + '.');
+    const results = data.results || [];
+    for (const e of results) {
+      const name = (e.eventname || '').trim();
+      if (!e.date || String(e.cancelled) === '1' || SKIP.test(name)) continue;
+      const venue = e.venue || {};
+      const key = (name + '|' + e.date + '|' + venue.name).toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-      const c = e.classifications && e.classifications[0];
-      const genre = c && c.genre && c.genre.name && c.genre.name !== 'Undefined' ? c.genre.name : '';
+      const time = (e.openingtimes && e.openingtimes.doorsopen) || (e.startdate || '').slice(11, 16);
       out.push({
-        name: e.name, date: s.localDate, time: s.timeTBA || s.noSpecificTime ? '' : (s.localTime || '').slice(0, 5),
-        venue: venue.name || '', city: (venue.city && venue.city.name) || '', genre, url: e.url || '',
-        note: status === 'postponed' ? 'Postponed' : status === 'rescheduled' ? 'Rescheduled' : ''
+        name, date: e.date, time: time && time !== '00:00' ? time : '',
+        venue: venue.name || '', city: venue.town || '', genre: (e.genres && e.genres[0] && e.genres[0].name) || '',
+        url: e.link || '', note: e.entryprice ? 'from ' + (/^\d/.test(e.entryprice) ? '£' : '') + e.entryprice : ''
       });
     }
-    const pg = data.page || {};
-    if (pg.totalPages == null || page >= pg.totalPages - 1) break;
-    await sleep(250); // stay under Ticketmaster's 5 requests per second
+    if (results.length < 100 || out.length >= 450) break;
   }
   return out;
 }
 
-// Made-up concerts used only until a Ticketmaster key is added.
+// Made-up concerts used only until a Skiddle key is added.
 function sampleConcerts(place) {
   const acts = ['The Velvet Hours', 'Nova Lane', 'Paper Satellites', 'Midnight Orchard', 'Lumen & the Tide', 'Cassette Hearts', 'Golden Static', 'Wildflower Radio', 'The Northern Lights Club', 'Juniper Avenue', 'Echo Harbour', 'Sundial'];
   const genres = ['Pop', 'Indie', 'Rock', 'Electronic', 'Hip-Hop/Rap', 'Alternative', 'R&B', 'Folk'];
@@ -430,6 +418,7 @@ async function showPlace(place, others) {
   const sample = !KEY;
   $('sample-tag').hidden = !sample;
   $('sample-note').hidden = !sample;
+  $('tm-credit').hidden = sample;
   setStatus('Looking for concerts in ' + place.name + '…');
   try {
     const concerts = sample ? sampleConcerts(place) : await fetchConcerts(place);
@@ -441,7 +430,7 @@ async function showPlace(place, others) {
   } catch (e) {
     if (current.place !== place) return;
     setStatus('');
-    showError(e.message && /Ticketmaster/.test(e.message) ? e.message : 'Couldn\'t load concerts right now. Check your connection and try again.');
+    showError(e.message && /Skiddle/.test(e.message) ? e.message : 'Couldn\'t load concerts right now. Check your connection and try again.');
   }
   $('results').focus({ preventScroll: true });
   $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -452,13 +441,13 @@ function setStatus(t) { $('status').textContent = t; }
 
 async function search(query) {
   query = query.trim();
-  if (!query) return showError('Type a place first, like Paris or Manchester.');
+  if (!query) return showError('Type a UK city first, like Manchester or Glasgow.');
   showError('');
   $('go').disabled = true;
   setStatus('Finding ' + query + '…');
   try {
     const places = await findPlaces(query);
-    if (!places.length) { setStatus(''); return showError('Couldn\'t find "' + query + '". Try a city name, like Paris or Manchester.'); }
+    if (!places.length) { setStatus(''); return showError('Couldn\'t find "' + query + '". in the UK. Try a city name, like Manchester or Glasgow.'); }
     await showPlace(places[0], places.slice(1, 4));
   } catch (e) {
     setStatus('');
