@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body { margin: 0; background: #2A2B30; color: #1D1E22; font-family: Inter, system-ui, sans-serif; }
   a { color: inherit; }
   [hidden] { display: none !important; }
@@ -16,91 +15,95 @@
   .wrap { width: 100%; max-width: 1720px; margin: 0 auto; padding: 0 clamp(24px, 6vw, 120px); }
   header.wrap { padding-top: clamp(48px, 8vw, 110px); }
   .title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding-bottom: 20px; border-bottom: 3px solid #1D1E22; }
-  .slide-title { margin: 4px 0 0; font-size: clamp(40px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
   .name-top { margin: 0; font-size: clamp(32px, 4vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-  h1 { margin: 0; font-size: clamp(48px, 6.4vw, 96px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
   .course { margin: 0 0 6px; font-size: clamp(20px, 2.2vw, 34px); font-weight: 700; color: #4A4B52; }
   main.wrap { flex: 1; padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(56px, 6vw, 96px); }
-  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
-  .points { display: flex; flex-direction: column; gap: clamp(28px, 3vw, 40px); }
-  .point { border-left: 10px solid #B9542F; padding: 4px 0 6px 32px; }
-  .point h2, .point h3 { margin: 0 0 6px; font-size: clamp(20px, 1.9vw, 30px); font-weight: 800; color: #B9542F; }
-  .point p { margin: 0; font-size: clamp(24px, 2.6vw, 40px); font-style: italic; line-height: 1.25; color: #3A3B42; }
-
-  /* Cards: buttons that open a panel below */
-  .cards { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 36px); }
-  .card { display: block; width: 100%; padding: clamp(28px, 3vw, 46px) clamp(28px, 3vw, 48px); border: 0; border-radius: 22px; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.22); }
-  .card:focus-visible { outline: 4px solid #1D1E22; outline-offset: 4px; }
-  .card.rust { background: #B9542F; }
-  .card.dark { background: #2A2B30; }
-  .card.dark:focus-visible { outline-color: #B9542F; }
-  .card[aria-expanded="true"] { box-shadow: inset 0 0 0 4px rgba(255,255,255,.55); }
-  .card .label { display: block; font-size: clamp(20px, 1.8vw, 28px); font-weight: 700; opacity: .92; }
-  .card .head { display: flex; align-items: center; gap: 18px; margin: 8px 0 14px; font-size: clamp(40px, 4.4vw, 68px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
-  .card .head svg { flex: none; width: .75em; height: .75em; transition: transform .2s ease; }
-  .card[aria-expanded="true"] .head svg { transform: rotate(90deg); }
-  .card .desc { display: block; font-size: clamp(19px, 2vw, 32px); line-height: 1.35; }
-
-  /* Panels */
-  .panel { margin-top: 0; border: 3px solid #1D1E22; border-radius: 22px; padding: clamp(24px, 3.4vw, 56px); scroll-margin-top: 24px; }
-  .panel.rust { border-color: #B9542F; }
-  .panel-top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin-bottom: clamp(24px, 3vw, 40px); }
-  .intro { margin: 12px 0 0; max-width: 46rem; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #3A3B42; }
-  .panel-top .kicker { margin: 0; font-size: 18px; font-weight: 700; color: #B9542F; }
-  .panel-top h2 { margin: 4px 0 0; font-size: clamp(34px, 3.6vw, 56px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
-  .close { min-height: 44px; padding: 0 18px; border: 2px solid #1D1E22; border-radius: 12px; background: #fff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
-  .step { margin: 0 0 12px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; }
-  .step span { color: #B9542F; }
-  textarea { width: 100%; min-height: 240px; padding: 16px 18px; border: 2px solid #1D1E22; border-radius: 14px; background: #FBF8F6; color: #1D1E22; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
-  textarea::placeholder { color: #6A6B72; }
-  textarea:focus { outline: 3px solid #B9542F; outline-offset: 2px; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; }
-  .btn { min-height: 52px; padding: 0 28px; border: 0; border-radius: 14px; background: #B9542F; color: #fff; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
-  .btn:hover { background: #9E4524; }
-  .link-btn { min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 16px; text-decoration: underline; color: #1D1E22; cursor: pointer; }
-  .note { margin: 10px 0 0; font-size: 15px; color: #4A4B52; line-height: 1.5; }
-  .error { margin: 10px 0 0; font-size: 16px; font-weight: 700; color: #9E4524; }
-  .how { margin-top: 16px; border-top: 1px solid #DDD8D3; padding-top: 4px; font-size: 16px; line-height: 1.55; }
-  .how summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
-  .how ol { margin: 0 0 8px; padding-left: 22px; }
-  .how li { padding: 3px 0; }
-  .how code { font-size: 14px; background: #F1ECE8; padding: 1px 5px; border-radius: 4px; }
-
-  /* Summary box */
-  .summary { margin-top: clamp(32px, 4vw, 52px); border-radius: 18px; background: #F6F1EE; padding: clamp(20px, 2.6vw, 36px); }
-  .summary-head { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; padding-bottom: 14px; border-bottom: 2px solid #1D1E22; }
-  .summary-head h3 { margin: 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.015em; }
-  .tag { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: #1D1E22; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .03em; vertical-align: middle; }
-  .tag.yours { background: #B9542F; }
-  .stats { margin: 0; font-size: 16px; color: #3A3B42; }
-  .imp { margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: #fff; border: 2px solid #B9542F; }
-  .imp h4 { margin: 0 0 4px; display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
-  .imp > p { margin: 0 0 6px; font-size: 15px; color: #4A4B52; }
-  ul.mails { list-style: none; margin: 0; padding: 0; }
-  ul.mails li { padding: 12px 0; border-top: 1px solid #E3DDD8; display: flex; flex-direction: column; gap: 2px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; font-size: 14px; color: #4A4B52; }
-  .why { font-weight: 700; color: #9E4524; }
-  .subj { font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
-  .snip { font-size: 15px; line-height: 1.5; color: #3A3B42; overflow-wrap: anywhere; }
-  .empty { padding: 12px 0; font-size: 15px; color: #4A4B52; }
-  .cats { margin-top: 12px; }
-  .cat { border-bottom: 1px solid #DDD8D3; }
-  .cat-btn { width: 100%; min-height: 60px; padding: 0 4px; border: 0; background: transparent; display: flex; align-items: center; gap: 14px; font: inherit; font-size: clamp(20px, 2vw, 26px); font-weight: 700; color: #1D1E22; cursor: pointer; text-align: left; }
-  .cat-btn .count { min-width: 2.2em; padding: 2px 10px; border-radius: 999px; background: #1D1E22; color: #fff; font-size: 16px; text-align: center; }
-  .cat-btn svg { margin-left: auto; flex: none; transition: transform .2s ease; }
-  .cat-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .cat ul.mails { padding: 0 4px 12px 20px; border-left: 4px solid #B9542F; margin: 0 0 14px 4px; }
-
   .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid #1D1E22; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; margin-bottom: clamp(24px, 3vw, 40px); }
   .back:hover { background: #F6F1EE; }
-  .back:focus-visible { outline: 3px solid #B9542F; outline-offset: 3px; }
+  :focus-visible { outline: 3px solid #B9542F; outline-offset: 3px; }
+
+  .panel { border: 3px solid #B9542F; border-radius: 22px; padding: clamp(24px, 3.4vw, 56px); }
+  .kicker { margin: 0; font-size: 18px; font-weight: 700; color: #B9542F; }
+  .slide-title { margin: 4px 0 0; font-size: clamp(40px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .intro { margin: 12px 0 clamp(24px, 3vw, 40px); max-width: 48rem; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #3A3B42; }
+  .step { display: block; margin: 0 0 12px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; }
+  .step span { color: #B9542F; }
+
+  /* Search */
+  .search { display: flex; flex-wrap: wrap; gap: 12px; }
+  .search input { flex: 1 1 320px; min-width: 0; min-height: 60px; padding: 0 20px; border: 2px solid #1D1E22; border-radius: 14px; background: #FBF8F6; font: inherit; font-size: 20px; color: #1D1E22; }
+  .search input::placeholder { color: #6A6B72; }
+  .search input:focus { outline: 3px solid #B9542F; outline-offset: 2px; }
+  .btn { min-height: 60px; padding: 0 30px; border: 0; border-radius: 14px; background: #B9542F; color: #fff; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
+  .btn:hover { background: #9E4524; }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; color: #4A4B52; }
+  .chip { min-height: 40px; padding: 0 16px; border: 2px solid #1D1E22; border-radius: 999px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .chip:hover { background: #F6F1EE; }
+  .note { margin: 12px 0 0; font-size: 15px; color: #4A4B52; line-height: 1.5; }
+  .error { margin: 14px 0 0; font-size: 16px; font-weight: 700; color: #9E4524; }
+  .status { margin: 14px 0 0; font-size: 16px; font-weight: 600; }
+
+  /* Results */
+  .results { margin-top: clamp(32px, 4vw, 52px); border-radius: 18px; background: #F6F1EE; padding: clamp(20px, 2.6vw, 36px); }
+  .res-head { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; padding-bottom: 14px; border-bottom: 2px solid #1D1E22; }
+  .res-head h2 { margin: 0; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; letter-spacing: -0.015em; }
+  .res-head .sub { margin: 0; font-size: 16px; color: #3A3B42; }
+  .tag { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: #1D1E22; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .03em; vertical-align: middle; }
+  .sample-note { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #FDE9A9; font-size: 15px; line-height: 1.5; }
+  .other-places { margin: 10px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .other-places button { min-height: 36px; padding: 0 12px; border: 1px solid #1D1E22; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+
+  /* Weekend trip dropdown */
+  .trip { margin-top: 20px; border: 2px solid #1D1E22; border-radius: 16px; background: #fff; }
+  .trip > summary { list-style: none; min-height: 64px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; cursor: pointer; }
+  .trip > summary::-webkit-details-marker { display: none; }
+  .trip > summary .chev { margin-left: auto; flex: none; transition: transform .2s ease; }
+  .trip[open] > summary .chev { transform: rotate(180deg); }
+  .trip > summary .plane { flex: none; color: #B9542F; }
+  .trip-body { padding: 0 20px 20px; }
+  .travel { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: #F6F1EE; font-size: 16px; line-height: 1.5; }
+  .things { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .thing { display: flex; gap: 14px; padding: 12px; border: 1px solid #E3DDD8; border-radius: 12px; }
+  .thing img, .thing .ph { flex: none; width: 84px; height: 84px; border-radius: 10px; object-fit: cover; background: #EDE6E1; }
+  .thing .t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .thing a { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+  .thing .kind { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9E4524; }
+  .thing .d { font-size: 14px; line-height: 1.45; color: #3A3B42; }
+  .credit { margin: 12px 0 0; font-size: 13px; color: #4A4B52; }
+
+  /* Concert list */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
+  .filters input[type=search] { flex: 1 1 220px; min-width: 0; width: 100%; min-height: 48px; padding: 0 16px; border: 2px solid #1D1E22; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
+  .filters label.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .filters input[type=checkbox] { width: 20px; height: 20px; accent-color: #B9542F; }
+  #results:focus { outline: none; }
+  .month { margin-top: 26px; }
+  .month h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; display: flex; align-items: baseline; gap: 10px; }
+  .month h3 small { font-size: 15px; font-weight: 600; color: #4A4B52; }
+  ul.shows { list-style: none; margin: 0; padding: 0; }
+  .show { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD8D3; }
+  .day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 74px; border-radius: 12px; background: #1D1E22; color: #fff; line-height: 1.1; }
+  .day.wknd { background: #B9542F; }
+  .day b { font-size: 26px; }
+  .day span { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .show .n { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+  .show .v { font-size: 15px; color: #3A3B42; margin-top: 2px; overflow-wrap: anywhere; }
+  .show .g { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid #CFC7C1; font-size: 12px; font-weight: 600; }
+  .tickets { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid #1D1E22; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; background: #fff; }
+  .tickets:hover { background: #1D1E22; color: #fff; }
+  .empty { padding: 18px 0 4px; font-size: 16px; color: #3A3B42; }
+
   footer { background: #1D1E22; color: #fff; }
   footer .wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 16px; }
   footer .name { font-weight: 800; font-size: 20px; }
   footer .copy { color: #C9C9C4; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .card .head svg, .cat-btn svg { transition: none; } }
+  @media (max-width: 560px) {
+    .show { grid-template-columns: 60px minmax(0, 1fr); }
+    .day { height: 60px; }
+    .show .tickets { grid-column: 2; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .trip > summary .chev { transition: none; } }
 </style>
 </head>
 <body>
@@ -114,61 +117,59 @@
 
   <main class="wrap">
     <a class="back" href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back to the main slide</a>
-    <!-- Card 1: the Email Sorter -->
-    <section class="panel rust" id="solution" aria-labelledby="solution-title">
-      <div class="panel-top">
-        <div>
-          <p class="kicker">Card 1 · The solution</p>
-          <h1 id="solution-title" class="slide-title">Email Sorter</h1>
-          <p class="intro">Paste in your unread emails from any inbox, then see your emails organized below.</p>
+
+    <section class="panel" aria-labelledby="solution-title">
+      <p class="kicker">Card 1 · The solution</p>
+      <h1 id="solution-title" class="slide-title">Concert Trip Planner</h1>
+      <p class="intro">Home base is London. Type in a place to see every concert there through June 2027, then turn it into a weekend trip.</p>
+
+      <form id="search-form" novalidate>
+        <label class="step" for="place"><span>1.</span> Where do you want to go?</label>
+        <div class="search">
+          <input id="place" type="text" placeholder="Type a city, like Paris or Manchester" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit" id="go">Find concerts</button>
         </div>
-      </div>
-
-      <form id="paste-form" novalidate>
-        <label class="step" for="paste"><span>1.</span> Paste your emails here</label>
-        <textarea id="paste" spellcheck="false" placeholder="From: Gonzaga Registrar <registrar@gonzaga.edu>
-Subject: Spring registration opens Friday
-Check your registration time ticket before Friday.
-
-From: Queen Mary Residences <accommodation@qmul.ac.uk>
-Subject: Your room offer
-Accept your room offer by Dec 15. This is urgent."></textarea>
-        <div class="actions">
-          <button class="btn" type="submit">Sort my emails</button>
-          <button class="link-btn" type="button" id="fill-sample">Fill in sample emails</button>
-          <button class="link-btn" type="button" id="clear" hidden>Clear</button>
+        <div class="picks"><span>Try:</span>
+          <button class="chip" type="button">Paris</button>
+          <button class="chip" type="button">Amsterdam</button>
+          <button class="chip" type="button">Manchester</button>
+          <button class="chip" type="button">Dublin</button>
+          <button class="chip" type="button">Berlin</button>
+          <button class="chip" type="button">Barcelona</button>
         </div>
         <p class="error" id="error" role="alert" hidden></p>
-        <p class="note">Everything is sorted right here in your browser. Nothing you paste is saved or sent anywhere.</p>
-        <details class="how">
-          <summary>How do I copy my emails?</summary>
-          <ol>
-            <li>Open an unread email, select it all (<code>Ctrl</code>+<code>A</code> or <code>⌘</code>+<code>A</code> in the message) and copy it.</li>
-            <li>Paste it in the box. Do the same for the next email, pasting each one below the last.</li>
-            <li>Works best when each email has its sender's address in it, like <code>Name &lt;name@gonzaga.edu&gt;</code> or a <code>From:</code> line. You can also type <code>From:</code> and <code>Subject:</code> lines yourself.</li>
-            <li>In the Outlook desktop app you can also select several emails in the list and copy them all at once.</li>
-          </ol>
-        </details>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
 
-      <div class="summary" id="summary" tabindex="-1" aria-live="polite">
-        <div class="summary-head">
-          <h3><span class="step-num" style="color:#B9542F">2.</span> <span id="summary-title">Example summary</span><span class="tag" id="summary-tag">SAMPLE</span></h3>
-          <p class="stats" id="stats"></p>
+      <section class="results" id="results" aria-labelledby="res-title" tabindex="-1" hidden>
+        <div class="res-head">
+          <h2 id="res-title"><span class="step" style="display:inline;color:#B9542F">2.</span> <span id="res-place"></span><span class="tag" id="sample-tag" hidden>SAMPLE</span></h2>
+          <p class="sub" id="res-sub"></p>
         </div>
-        <p class="note" id="summary-note">This is made from sample emails. Paste your own above and press "Sort my emails" to see yours here.</p>
-        <button class="link-btn" type="button" id="show-example" hidden style="padding-left:0">Show the example again</button>
+        <p class="other-places" id="other-places" hidden></p>
+        <p class="sample-note" id="sample-note" hidden>These are <strong>made-up sample concerts</strong>, because the live concert search isn't connected yet. Add a free Ticketmaster key to <code>config.js</code> to see real ones. The weekend-trip ideas below are real.</p>
 
-        <div class="imp">
-          <h4><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#B9542F" stroke="#B9542F" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Important: <span id="imp-count"></span></h4>
-          <p>Marked high importance, or with "urgent" in the subject or text. These also stay in their category below.</p>
-          <ul class="mails" id="important"></ul>
+        <details class="trip" id="trip">
+          <summary>
+            <svg class="plane" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+            <span id="trip-title">Make it a weekend trip</span>
+            <svg class="chev" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="trip-body">
+            <p class="travel" id="travel"></p>
+            <p class="status" id="things-status" style="margin:0 0 10px"></p>
+            <ul class="things" id="things"></ul>
+            <p class="credit">Places and descriptions from Wikipedia.</p>
+          </div>
+        </details>
+
+        <div class="filters">
+          <input type="search" id="filter" placeholder="Filter by artist, venue or genre" aria-label="Filter concerts by artist, venue or genre">
+          <label class="check"><input type="checkbox" id="weekends"> Weekends only (Fri–Sun)</label>
         </div>
-        <div class="cats" id="categories"></div>
-      </div>
+        <div id="months"></div>
+      </section>
     </section>
-
-
   </main>
 
   <footer>
@@ -179,84 +180,305 @@ Accept your room offer by Dec 15. This is urgent."></textarea>
   </footer>
 </div>
 
-<script src="sorter.js"></script>
+<script src="config.js"></script>
 <script>
+const KEY = ((window.CONCERT_CONFIG && window.CONCERT_CONFIG.ticketmasterKey) || '').trim();
+const LONDON = { lat: 51.5072, lon: -0.1276 };
+const END_LABEL = 'June 30, 2027';
+const END_ISO = '2027-06-30T23:59:59Z';
+
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// ---------- The summary ----------
-function mailItem(m, left, right, snippet) {
-  const li = el('li');
-  const meta = el('div', 'meta');
-  const r = el('span', right && m.reason === right ? 'why' : null, right || '');
-  meta.append(el('span', null, left), r);
-  li.append(meta, el('span', 'subj', m.subject || '(no subject)'));
-  if (snippet && m.body) li.append(el('span', 'snip', m.body.length > 180 ? m.body.slice(0, 180) + '…' : m.body));
-  return li;
+// ---------- Finding the place ----------
+async function findPlaces(query) {
+  const [name, ...rest] = query.split(',').map(s => s.trim());
+  const hint = rest.join(' ').toLowerCase();
+  const url = 'https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=' + encodeURIComponent(name);
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('place search failed');
+  let list = ((await r.json()).results || []).map(p => ({
+    name: p.name, lat: p.latitude, lon: p.longitude, country: p.country || '', cc: p.country_code || '', region: p.admin1 || ''
+  }));
+  if (hint) list.sort((a, b) => matches(b, hint) - matches(a, hint));
+  return list;
+}
+const matches = (p, hint) => ((p.country + ' ' + p.region + ' ' + p.cc).toLowerCase().includes(hint) ? 1 : 0);
+const placeLabel = p => [p.name, p.region && p.region !== p.name ? p.region : '', p.country].filter(Boolean).join(', ');
+
+function kmBetween(a, b) {
+  const R = 6371, rad = x => x * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)));
 }
 
-function renderSummary(emails, isExample) {
-  const sorted = emails.map(m => ({ ...m, category: categoryOf(m), reason: importantReason(m) }));
-  const important = sorted.filter(m => m.reason && m.category !== 'Ads / spam');
+function travelNote(place) {
+  const km = kmBetween(LONDON, place);
+  const mi = Math.round(km * 0.621);
+  if (km < 30) return 'This is home base. No travel needed, so here\'s what\'s around London.';
+  const dist = 'About ' + km.toLocaleString() + ' km (' + mi.toLocaleString() + ' miles) from London. ';
+  if (km < 120) return dist + 'Close enough for a day trip by train.';
+  if (km < 650) return dist + 'An easy weekend by train or coach' + (place.cc && place.cc !== 'GB' ? ', or a short flight. Bring your passport.' : '.');
+  if (km < 2500) return dist + 'A short flight from London' + (place.cc === 'GB' ? '.' : '. Bring your passport.');
+  return dist + 'That\'s a long-haul flight, so plan for more than a weekend.';
+}
 
-  $('summary-title').textContent = isExample ? 'Example summary' : 'Your summary';
-  $('summary-tag').textContent = isExample ? 'SAMPLE' : 'YOUR EMAILS';
-  $('summary-tag').className = 'tag' + (isExample ? '' : ' yours');
-  $('summary-note').hidden = !isExample;
-  $('show-example').hidden = isExample;
-  $('stats').textContent = sorted.length + (sorted.length === 1 ? ' email' : ' emails') + ' sorted · ' + important.length + ' important';
-  $('imp-count').textContent = important.length;
+// ---------- Concerts (Ticketmaster Discovery API) ----------
+function geohash(lat, lon, len) {
+  const B32 = '0123456789bcdefghjkmnpqrstuvwxyz';
+  let latR = [-90, 90], lonR = [-180, 180], bit = 0, ch = 0, even = true, out = '';
+  while (out.length < len) {
+    const r = even ? lonR : latR, v = even ? lon : lat, mid = (r[0] + r[1]) / 2;
+    if (v >= mid) { ch = (ch << 1) | 1; r[0] = mid; } else { ch = ch << 1; r[1] = mid; }
+    even = !even;
+    if (++bit === 5) { out += B32[ch]; bit = 0; ch = 0; }
+  }
+  return out;
+}
 
-  const imp = $('important');
-  imp.textContent = '';
-  important.forEach(m => imp.append(mailItem(m, (m.name || m.address) + ' · ' + m.category, m.reason, false)));
-  if (!important.length) imp.append(el('li', 'empty', 'Nothing marked important.'));
+const SKIP = /\b(vip|package|parking|upgrade|hospitality|add-?on|voucher|gift card|fast ?track|cloakroom)\b/i;
 
-  const wrap = $('categories');
-  wrap.textContent = '';
-  ORDER.forEach((name, i) => {
-    const items = sorted.filter(m => m.category === name);
-    const block = el('div', 'cat');
-    const btn = el('button', 'cat-btn');
-    btn.type = 'button';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'cat-' + i);
-    btn.append(el('span', null, name), el('span', 'count', String(items.length)));
-    btn.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
-    const list = el('ul', 'mails');
-    list.id = 'cat-' + i;
-    list.hidden = true;
-    items.forEach(m => list.append(mailItem(m, m.name || m.address || 'Unknown sender', m.day, true)));
-    if (!items.length) list.append(el('li', 'empty', 'Nothing here.'));
-    btn.addEventListener('click', () => {
-      const open = list.hidden;
-      list.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
+async function fetchConcerts(place) {
+  const start = new Date().toISOString().slice(0, 19) + 'Z';
+  const out = [], seen = new Set();
+  for (let page = 0; page < 5; page++) {
+    const params = new URLSearchParams({
+      apikey: KEY, classificationName: 'music', geoPoint: geohash(place.lat, place.lon, 7),
+      radius: '30', unit: 'km', startDateTime: start, endDateTime: END_ISO,
+      sort: 'date,asc', size: '200', page: String(page), locale: '*'
     });
-    block.append(btn, list);
-    wrap.append(block);
+    let r = await fetch('https://app.ticketmaster.com/discovery/v2/events.json?' + params);
+    if (r.status === 429) { await sleep(1200); r = await fetch('https://app.ticketmaster.com/discovery/v2/events.json?' + params); }
+    if (r.status === 401) throw new Error('The Ticketmaster key in config.js was not accepted.');
+    if (!r.ok) throw new Error('Ticketmaster returned an error (' + r.status + ').');
+    const data = await r.json();
+    for (const e of (data._embedded && data._embedded.events) || []) {
+      const s = (e.dates && e.dates.start) || {};
+      const status = e.dates && e.dates.status && e.dates.status.code;
+      if (!s.localDate || status === 'cancelled' || SKIP.test(e.name || '')) continue;
+      const venue = (e._embedded && e._embedded.venues && e._embedded.venues[0]) || {};
+      const key = (e.name + '|' + s.localDate + '|' + venue.name).toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const c = e.classifications && e.classifications[0];
+      const genre = c && c.genre && c.genre.name && c.genre.name !== 'Undefined' ? c.genre.name : '';
+      out.push({
+        name: e.name, date: s.localDate, time: s.timeTBA || s.noSpecificTime ? '' : (s.localTime || '').slice(0, 5),
+        venue: venue.name || '', city: (venue.city && venue.city.name) || '', genre, url: e.url || '',
+        note: status === 'postponed' ? 'Postponed' : status === 'rescheduled' ? 'Rescheduled' : ''
+      });
+    }
+    const pg = data.page || {};
+    if (pg.totalPages == null || page >= pg.totalPages - 1) break;
+    await sleep(250); // stay under Ticketmaster's 5 requests per second
+  }
+  return out;
+}
+
+// Made-up concerts used only until a Ticketmaster key is added.
+function sampleConcerts(place) {
+  const acts = ['The Velvet Hours', 'Nova Lane', 'Paper Satellites', 'Midnight Orchard', 'Lumen & the Tide', 'Cassette Hearts', 'Golden Static', 'Wildflower Radio', 'The Northern Lights Club', 'Juniper Avenue', 'Echo Harbour', 'Sundial'];
+  const genres = ['Pop', 'Indie', 'Rock', 'Electronic', 'Hip-Hop/Rap', 'Alternative', 'R&B', 'Folk'];
+  const venues = ['City Arena', 'The Grand Hall', 'Riverside Club', 'Old Town Theatre', 'Warehouse 9'];
+  let seed = [...place.name].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const today = new Date(); const end = new Date('2027-06-30');
+  const list = [];
+  for (let d = new Date(today); d <= end; d.setDate(d.getDate() + 3 + Math.floor(rnd() * 9))) {
+    list.push({
+      name: acts[Math.floor(rnd() * acts.length)], date: d.toISOString().slice(0, 10), time: ['19:00', '19:30', '20:00'][Math.floor(rnd() * 3)],
+      venue: place.name + ' ' + venues[Math.floor(rnd() * venues.length)], city: place.name,
+      genre: genres[Math.floor(rnd() * genres.length)], url: '', note: ''
+    });
+  }
+  return list;
+}
+
+// ---------- Things to do (Wikipedia, places near the city) ----------
+const KINDS = [
+  ['Museum', /museum/i], ['Gallery', /gallery|art centre|art center/i], ['Park', /\bpark\b|garden|botanic/i],
+  ['Church', /cathedral|church|basilica|abbey|chapel|minster|mosque|synagogue/i], ['Castle', /castle|palace|fort\b|fortress|château/i],
+  ['Landmark', /tower|bridge|monument|memorial|statue|landmark|arch\b|gate\b/i], ['Market', /market|shopping/i],
+  ['Square', /\bsquare\b|plaza|piazza|platz/i], ['Theatre', /theatre|theater|opera|concert hall/i],
+  ['Outdoors', /beach|lake|river|canal|hill|island|viewpoint/i], ['Zoo', /zoo|aquarium/i], ['Historic', /historic|heritage|old town|ruins/i]
+];
+const NOT_THINGS = /station|railway|metro|subway|tram|bus |road|street|avenue|motorway|school|university|college|hospital|company|hotel|airport|constituency|ward|district of|electoral|football club|tower block|office/i;
+
+async function fetchThings(place) {
+  const base = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
+  const geo = await fetch(base + 'action=query&list=geosearch&gsradius=10000&gslimit=80&gscoord=' + place.lat + '%7C' + place.lon);
+  if (!geo.ok) throw new Error('wikipedia');
+  const hits = ((await geo.json()).query || {}).geosearch || [];
+  const titles = hits.slice(0, 50).map(h => h.title);
+  if (!titles.length) return [];
+  const det = await fetch(base + 'action=query&prop=description%7Cpageimages&piprop=thumbnail&pithumbsize=200&titles=' + encodeURIComponent(titles.join('|')));
+  const pages = (((await det.json()).query || {}).pages) || [];
+  const byTitle = Object.fromEntries(pages.map(p => [p.title, p]));
+  const things = [];
+  hits.slice(0, 50).forEach((h, i) => {
+    const p = byTitle[h.title];
+    if (!p || p.missing) return;
+    const text = h.title + ' ' + (p.description || '');
+    if (NOT_THINGS.test(text)) return;
+    const kind = KINDS.find(([, re]) => re.test(text));
+    if (!kind) return;
+    things.push({ title: h.title, desc: p.description || '', kind: kind[0], img: p.thumbnail && p.thumbnail.source, rank: i - (p.thumbnail ? 20 : 0) });
+  });
+  return things.sort((a, b) => a.rank - b.rank).slice(0, 10);
+}
+
+// ---------- Showing results ----------
+let current = { place: null, concerts: [] };
+
+function renderConcerts() {
+  const q = $('filter').value.trim().toLowerCase();
+  const wkOnly = $('weekends').checked;
+  const list = current.concerts.filter(c => {
+    const dow = new Date(c.date + 'T12:00:00').getDay();
+    if (wkOnly && !(dow === 5 || dow === 6 || dow === 0)) return false;
+    return !q || (c.name + ' ' + c.venue + ' ' + c.genre).toLowerCase().includes(q);
+  });
+  const wrap = $('months');
+  wrap.textContent = '';
+  if (!list.length) {
+    wrap.append(el('p', 'empty', current.concerts.length ? 'No concerts match that filter.' : 'No concerts found here through ' + END_LABEL + '. Try a bigger city nearby.'));
+    return;
+  }
+  const groups = {};
+  list.forEach(c => (groups[c.date.slice(0, 7)] = groups[c.date.slice(0, 7)] || []).push(c));
+  Object.keys(groups).sort().forEach(ym => {
+    const sec = el('section', 'month');
+    const label = new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const h = el('h3', null, label + ' ');
+    h.append(el('small', null, groups[ym].length + (groups[ym].length === 1 ? ' concert' : ' concerts')));
+    const ul = el('ul', 'shows');
+    groups[ym].forEach(c => {
+      const d = new Date(c.date + 'T12:00:00');
+      const dow = d.getDay();
+      const li = el('li', 'show');
+      const day = el('div', 'day' + (dow === 5 || dow === 6 || dow === 0 ? ' wknd' : ''));
+      day.append(el('span', null, d.toLocaleDateString('en-GB', { weekday: 'short' })), el('b', null, String(d.getDate())));
+      const info = el('div');
+      info.append(el('div', 'n', c.name));
+      info.append(el('div', 'v', [c.venue, c.city !== current.place.name ? c.city : '', c.time, c.note].filter(Boolean).join(' · ')));
+      if (c.genre) info.append(el('span', 'g', c.genre));
+      li.append(day, info);
+      if (c.url) {
+        const a = el('a', 'tickets', 'Tickets');
+        a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', 'Tickets for ' + c.name + ' on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }));
+        li.append(a);
+      }
+      ul.append(li);
+    });
+    sec.append(h, ul);
+    wrap.append(sec);
   });
 }
 
-function showError(text) { $('error').textContent = text; $('error').hidden = !text; }
+async function loadThings(place) {
+  $('things').textContent = '';
+  $('things-status').textContent = 'Finding things to do around ' + place.name + '…';
+  try {
+    const things = await fetchThings(place);
+    if (current.place !== place) return;
+    $('things-status').textContent = things.length ? '' : 'Couldn\'t find landmarks listed near ' + place.name + '.';
+    things.forEach(t => {
+      const li = el('li', 'thing');
+      if (t.img) { const img = el('img'); img.src = t.img; img.alt = ''; img.loading = 'lazy'; li.append(img); }
+      else li.append(el('div', 'ph'));
+      const box = el('div', 't');
+      box.append(el('span', 'kind', t.kind));
+      const a = el('a', null, t.title);
+      a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.title.replace(/ /g, '_'));
+      a.target = '_blank'; a.rel = 'noopener';
+      box.append(a);
+      if (t.desc) box.append(el('span', 'd', t.desc.charAt(0).toUpperCase() + t.desc.slice(1)));
+      li.append(box);
+      $('things').append(li);
+    });
+  } catch (e) {
+    if (current.place === place) $('things-status').textContent = 'Couldn\'t load things to do right now. Try again in a moment.';
+  }
+}
 
-$('paste-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const text = $('paste').value;
-  if (!text.trim()) return showError('Paste at least one email first.');
-  const emails = parseEmails(text);
-  if (!emails.length) return showError('Couldn\'t find any emails in that text. Open "How do I copy my emails?" below for tips.');
+async function showPlace(place, others) {
+  current = { place, concerts: [] };
+  $('res-place').textContent = 'Concerts in ' + place.name;
+  $('res-sub').textContent = placeLabel(place) + ' · now → ' + END_LABEL;
+  const op = $('other-places');
+  op.textContent = '';
+  if (others && others.length) {
+    op.append(el('span', null, 'Not the right place?'));
+    others.forEach(o => { const b = el('button', null, placeLabel(o)); b.type = 'button'; b.addEventListener('click', () => showPlace(o, null)); op.append(b); });
+  }
+  op.hidden = !(others && others.length);
+  $('trip-title').textContent = kmBetween(LONDON, place) < 30 ? 'Things to do around London' : 'Make it a weekend trip to ' + place.name;
+  $('travel').textContent = travelNote(place);
+  $('trip').open = false;
+  $('things').textContent = '';
+  $('things-status').textContent = '';
+  $('trip').dataset.loaded = '';
+  $('filter').value = '';
+  $('weekends').checked = false;
+  $('months').textContent = '';
+  $('results').hidden = false;
+  history.replaceState(null, '', '?place=' + encodeURIComponent(place.name));
+
+  const sample = !KEY;
+  $('sample-tag').hidden = !sample;
+  $('sample-note').hidden = !sample;
+  setStatus('Looking for concerts in ' + place.name + '…');
+  try {
+    const concerts = sample ? sampleConcerts(place) : await fetchConcerts(place);
+    if (current.place !== place) return;
+    current.concerts = concerts;
+    setStatus('');
+    $('res-sub').textContent = placeLabel(place) + ' · ' + concerts.length + (concerts.length === 1 ? ' concert' : ' concerts') + ' from now to ' + END_LABEL;
+    renderConcerts();
+  } catch (e) {
+    if (current.place !== place) return;
+    setStatus('');
+    showError(e.message && /Ticketmaster/.test(e.message) ? e.message : 'Couldn\'t load concerts right now. Check your connection and try again.');
+  }
+  $('results').focus({ preventScroll: true });
+  $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+function showError(t) { $('error').textContent = t; $('error').hidden = !t; }
+function setStatus(t) { $('status').textContent = t; }
+
+async function search(query) {
+  query = query.trim();
+  if (!query) return showError('Type a place first, like Paris or Manchester.');
   showError('');
-  renderSummary(emails, text.trim() === SAMPLE.trim());
-  $('summary').scrollIntoView({ block: 'start' });
-  $('summary').focus({ preventScroll: true });
-});
-$('paste').addEventListener('input', () => { showError(''); $('clear').hidden = !$('paste').value; });
-$('fill-sample').addEventListener('click', () => { $('paste').value = SAMPLE; $('clear').hidden = false; showError(''); $('paste').focus(); });
-$('clear').addEventListener('click', () => { $('paste').value = ''; $('clear').hidden = true; showError(''); $('paste').focus(); });
-$('show-example').addEventListener('click', () => renderSummary(parseEmails(SAMPLE), true));
+  $('go').disabled = true;
+  setStatus('Finding ' + query + '…');
+  try {
+    const places = await findPlaces(query);
+    if (!places.length) { setStatus(''); return showError('Couldn\'t find "' + query + '". Try a city name, like Paris or Manchester.'); }
+    await showPlace(places[0], places.slice(1, 4));
+  } catch (e) {
+    setStatus('');
+    showError('Couldn\'t search for places right now. Check your connection and try again.');
+  } finally {
+    $('go').disabled = false;
+  }
+}
 
-renderSummary(parseEmails(SAMPLE), true);
+$('search-form').addEventListener('submit', e => { e.preventDefault(); search($('place').value); });
+$('place').addEventListener('input', () => showError(''));
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { $('place').value = b.textContent; search(b.textContent); }));
+$('filter').addEventListener('input', renderConcerts);
+$('weekends').addEventListener('change', renderConcerts);
+$('trip').addEventListener('toggle', () => {
+  if ($('trip').open && !$('trip').dataset.loaded && current.place) { $('trip').dataset.loaded = '1'; loadThings(current.place); }
+});
+
+const startPlace = new URLSearchParams(location.search).get('place');
+if (startPlace) { $('place').value = startPlace; search(startPlace); }
 </script>
 </body>
 </html>
