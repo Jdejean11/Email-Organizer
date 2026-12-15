@@ -73,9 +73,11 @@
       <span class="at hand" aria-hidden="true">@</span>
       <input id="recap-email" type="email" placeholder="you@zagmail.gonzaga.edu" autocomplete="email">
     </div>
-    <button class="btn" type="submit">Start my weekly recap</button>
+    <button class="btn" type="submit" id="start">Start my weekly recap</button>
     <p class="error" id="error" role="alert" hidden>Please enter a full email address, like name@zagmail.gonzaga.edu.</p>
-    <p class="note">Demo: no real inbox is read. The recap uses sample emails.</p>
+    <p class="note" id="status" role="status" aria-live="polite"></p>
+    <p class="note" id="mode-note">You'll sign in with Microsoft. Your emails are read in your browser only and are never stored or sent anywhere.</p>
+    <button class="link-btn" type="button" id="demo">Or try it with sample emails</button>
   </form>
 
   <section class="mail" id="sent" hidden>
@@ -87,7 +89,7 @@
         <span><strong>Subject:</strong> Your weekly recap is ready</span>
       </div>
       <div class="mail-body">
-        <p>Hi! Your summary for <strong>Sun, Dec 6 → Sat, Dec 12</strong> is ready: <span id="total"></span> emails sorted, <span class="js-imp-count"></span> marked important.</p>
+        <p>Hi! Your summary for <strong class="js-range"></strong> is ready: <span id="total"></span> emails sorted, <span class="js-imp-count"></span> marked important.</p>
         <button class="btn" type="button" id="view">View my recap</button>
       </div>
     </div>
@@ -101,7 +103,8 @@
   <div class="connector" id="connector" aria-hidden="true" hidden></div>
 
   <section class="summary" id="summary" aria-label="Weekly email summary" hidden>
-    <h2 class="hand">Weekly email summary · Sun, Dec 6 → Sat, Dec 12</h2>
+    <h2 class="hand">Weekly email summary · <span class="js-range"></span></h2>
+    <p class="note js-source" style="margin:8px 8px 0"></p>
     <div class="box">
       <div id="categories"></div>
       <div class="important">
@@ -118,6 +121,8 @@
 <footer><div><span class="name">Jadyn DeJean</span><span class="copy">© 2026 Jadyn DeJean. All rights reserved.</span></div></footer>
 </div>
 
+<script src="/config.js"></script>
+<script src="/vendor/msal-browser.min.js"></script>
 <script>
 const SAMPLE_EMAILS = [
   { from: 'registrar@gonzaga.edu', name: 'Gonzaga Registrar', day: 'Mon, Dec 7', subject: 'Spring registration opens Friday', body: 'Check your registration time ticket before Friday.', flagged: false },
@@ -136,11 +141,11 @@ const SAMPLE_EMAILS = [
 ];
 
 function categoryOf(m) {
-  const addr = m.from.toLowerCase();
+  const addr = (m.from || '').toLowerCase();
   if (addr.endsWith('gonzaga.edu')) return 'Gonzaga';
   if (addr.endsWith('qmul.ac.uk')) return 'Queen Mary';
   const text = (m.subject + ' ' + m.body).toLowerCase();
-  if (m.ad || /% off|sale|deal|promo|winner|unsubscribe/.test(text)) return 'Ads / spam';
+  if (m.ad || /% off|\bsale\b|\bdeals?\b|promo|winner|unsubscribe/.test(text)) return 'Ads / spam';
   return 'Other';
 }
 function importantReason(m) {
@@ -150,21 +155,30 @@ function importantReason(m) {
 }
 
 const ORDER = ['Gonzaga', 'Queen Mary', 'Other', 'Ads / spam'];
-const sorted = SAMPLE_EMAILS.map(m => ({ ...m, category: categoryOf(m), reason: importantReason(m) }));
-const important = sorted.filter(m => m.reason);
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const setAll = (cls, text) => document.querySelectorAll(cls).forEach(n => n.textContent = text);
+
+let sorted = [];
+let currentEmail = '';
 
 function emailItem(m, metaLeft, metaRight, withSnippet) {
   const li = el('li');
   const meta = el('div', 'meta');
   meta.append(el('span', null, metaLeft), el('span', null, metaRight));
-  li.append(meta, el('span', 'subj', m.subject));
-  if (withSnippet) li.append(el('span', 'snip', m.body));
+  li.append(meta, el('span', 'subj', m.subject || '(no subject)'));
+  if (withSnippet && m.body) li.append(el('span', 'snip', m.body));
   return li;
 }
 
-function buildSummary() {
+function load(emails, rangeLabel, sourceNote) {
+  sorted = emails.map(m => ({ ...m, category: categoryOf(m), reason: importantReason(m) }));
+  const important = sorted.filter(m => m.reason);
+  setAll('.js-range', rangeLabel);
+  setAll('.js-imp-count', important.length);
+  setAll('.js-source', sourceNote);
+  $('total').textContent = sorted.length;
+
   const wrap = $('categories');
   wrap.textContent = '';
   ORDER.forEach((name, i) => {
@@ -179,7 +193,8 @@ function buildSummary() {
     const list = el('ul', 'items');
     list.id = 'cat-' + i;
     list.hidden = true;
-    items.forEach(m => list.append(emailItem(m, m.name, m.day, true)));
+    items.forEach(m => list.append(emailItem(m, m.name || m.from, m.day, true)));
+    if (!items.length) list.append(el('li', 'snip', 'Nothing here this week.'));
     btn.addEventListener('click', () => {
       const open = list.hidden;
       list.hidden = !open;
@@ -191,33 +206,135 @@ function buildSummary() {
   });
   const imp = $('important');
   imp.textContent = '';
-  important.forEach(m => imp.append(emailItem(m, m.name + ' · ' + m.category, m.reason, false)));
+  important.forEach(m => imp.append(emailItem(m, (m.name || m.from) + ' · ' + m.category, m.reason, false)));
+  if (!important.length) imp.append(el('li', 'snip', 'Nothing marked important this week.'));
 }
 
-function show(step, email) {
-  document.querySelectorAll('.js-email').forEach(n => n.textContent = email || '');
+function show(step) {
+  setAll('.js-email', currentEmail);
   $('signup').hidden = step !== 'signup';
   $('sent').hidden = step !== 'sent';
   ['email-bar', 'connector', 'summary'].forEach(id => $(id).hidden = step !== 'summary');
 }
 
-document.querySelectorAll('.js-imp-count').forEach(n => n.textContent = important.length);
-$('total').textContent = sorted.length;
-buildSummary();
+// ---- The week: last full Sunday → Saturday, in this browser's time zone ----
+function lastWeek() {
+  const now = new Date();
+  const thisSunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+  const start = new Date(thisSunday); start.setDate(start.getDate() - 7);
+  const endSat = new Date(thisSunday); endSat.setDate(endSat.getDate() - 1);
+  const fmt = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  return { start, end: thisSunday, label: fmt(start) + ' → ' + fmt(endSat) };
+}
 
-let currentEmail = '';
-$('signup').addEventListener('submit', e => {
+// ---- Microsoft sign-in and Outlook mail (Microsoft Graph) ----
+const CLIENT_ID = (window.RECAP_CONFIG && window.RECAP_CONFIG.clientId || '').trim();
+const SCOPES = ['User.Read', 'Mail.Read'];
+let msalApp = null;
+
+async function getMsal() {
+  if (msalApp) return msalApp;
+  msalApp = new msal.PublicClientApplication({
+    auth: {
+      clientId: CLIENT_ID,
+      authority: 'https://login.microsoftonline.com/common',
+      redirectUri: window.location.origin + '/auth-redirect.html'
+    },
+    cache: { cacheLocation: 'sessionStorage' }
+  });
+  await msalApp.initialize();
+  return msalApp;
+}
+
+async function getToken(loginHint) {
+  const app = await getMsal();
+  const account = app.getAllAccounts().find(a => (a.username || '').toLowerCase() === loginHint.toLowerCase());
+  if (account) {
+    try { return (await app.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; } catch (e) { /* fall through to popup */ }
+  }
+  const res = await app.acquireTokenPopup({ scopes: SCOPES, loginHint, prompt: 'select_account' });
+  return res.accessToken;
+}
+
+async function graph(token, url) {
+  const r = await fetch(url.startsWith('http') ? url : 'https://graph.microsoft.com/v1.0' + url, { headers: { Authorization: 'Bearer ' + token } });
+  if (!r.ok) throw new Error('Microsoft Graph returned ' + r.status);
+  return r.json();
+}
+
+async function fetchWeek(token, week) {
+  let junkId = null;
+  try { junkId = (await graph(token, '/me/mailFolders/junkemail?$select=id')).id; } catch (e) { /* no junk folder */ }
+  const filter = `receivedDateTime ge ${week.start.toISOString()} and receivedDateTime lt ${week.end.toISOString()}`;
+  let url = '/me/messages?$filter=' + encodeURIComponent(filter) +
+    '&$select=subject,from,receivedDateTime,importance,flag,bodyPreview,parentFolderId,isDraft' +
+    '&$orderby=receivedDateTime desc&$top=100';
+  const out = [];
+  while (url && out.length < 1000) {
+    const page = await graph(token, url);
+    for (const m of page.value) {
+      if (m.isDraft) continue;
+      const addr = m.from && m.from.emailAddress ? m.from.emailAddress : {};
+      out.push({
+        from: addr.address || '',
+        name: addr.name || addr.address || 'Unknown sender',
+        day: new Date(m.receivedDateTime).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+        subject: m.subject || '',
+        body: m.bodyPreview || '',
+        flagged: m.importance === 'high' || (m.flag && m.flag.flagStatus === 'flagged'),
+        ad: junkId !== null && m.parentFolderId === junkId
+      });
+    }
+    url = page['@odata.nextLink'] || null;
+  }
+  return out;
+}
+
+function status(text) { $('status').textContent = text; }
+
+// ---- Wire up the page ----
+const DEMO_RANGE = 'Sun, Dec 6 → Sat, Dec 12';
+function runDemo(email) {
+  currentEmail = email || 'you@zagmail.gonzaga.edu';
+  load(SAMPLE_EMAILS, DEMO_RANGE, 'Sample emails, not a real inbox.');
+  show('sent');
+}
+
+if (!CLIENT_ID) {
+  $('mode-note').textContent = 'Real sign-in isn\'t set up yet, so this runs with sample emails.';
+  $('demo').hidden = true;
+}
+
+$('signup').addEventListener('submit', async e => {
   e.preventDefault();
   const v = $('recap-email').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('error').hidden = false; return; }
   $('error').hidden = true;
-  currentEmail = v;
-  show('sent', v);
+  if (!CLIENT_ID) { runDemo(v); return; }
+  const btn = $('start');
+  btn.disabled = true;
+  try {
+    status('Signing in with Microsoft…');
+    const token = await getToken(v);
+    const week = lastWeek();
+    status('Reading last week\'s emails…');
+    const emails = await fetchWeek(token, week);
+    currentEmail = v;
+    load(emails, week.label, 'From your Outlook inbox. Read in your browser only, never stored.');
+    status('');
+    show('sent');
+  } catch (err) {
+    console.error(err);
+    status('Couldn\'t get your emails: ' + (err.errorMessage || err.message || 'sign-in was cancelled') + '. You can try again, or use the sample emails.');
+  } finally {
+    btn.disabled = false;
+  }
 });
 $('recap-email').addEventListener('input', () => { $('error').hidden = true; });
-$('view').addEventListener('click', () => show('summary', currentEmail));
-$('change').addEventListener('click', () => { $('recap-email').value = ''; buildSummary(); show('signup', ''); $('recap-email').focus(); });
-show('signup', '');
+$('demo').addEventListener('click', () => runDemo($('recap-email').value.trim()));
+$('view').addEventListener('click', () => show('summary'));
+$('change').addEventListener('click', () => { $('recap-email').value = ''; currentEmail = ''; status(''); show('signup'); $('recap-email').focus(); });
+show('signup');
 </script>
 </body>
 </html>
