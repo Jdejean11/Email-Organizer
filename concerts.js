@@ -8,6 +8,7 @@
 //   country: optional two-letter code for concerts outside the UK, e.g. "IE", "BE", "FR"
 // Delete the "sample: true" examples once real concerts are added.
 window.CONCERTS = [
+  { artist: "Palace", city: "Dublin", country: "IE", venue: "", date: "2027-05-02", link: "https://www.ticketmaster.ie/palace-dublin-02-05-2027/event/18006528A38BB40B" },
   { artist: "Night Lovell", city: "London", venue: "", date: "2027-02-22", time: "19:30", link: "" },
   { artist: "Dominic Fike", city: "Brussels", country: "BE", venue: "", date: "2027-02-10", time: "18:30", link: "https://www.ticketmaster.be/event/comedy-tragedy-parody-dominic-fike-in-europe-tickets/896471594" },
   { artist: "Malcolm Todd", city: "Dublin", country: "IE", venue: "", date: "2027-02-24", link: "https://www.ticketmaster.ie/malcolm-todd-do-that-again-tour-dublin-24-02-2027/event/180065239B051922" },
