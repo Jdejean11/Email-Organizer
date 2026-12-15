@@ -207,10 +207,12 @@ function thingsNear(city, place) {
 
 // ---------- The trip plan ----------
 // How to get there from London: train in Great Britain, Eurostar to France/Belgium/Netherlands, otherwise fly.
-function travelFor(g, km) {
+function travelFor(g, km, place) {
   const cc = ccOf(g);
+  // Northern Ireland is in the UK but across the sea, so it's a flight, not a train.
+  const northernIreland = cc === 'GB' && place && place.lon < -5.3 && place.lat > 54 && place.lat < 55.4;
   if (km < 30) return { mode: 'home', hours: 0 };
-  if (cc === 'GB' && km < 700) { const h = trainHours(km); return { mode: 'train', hours: h, how: hoursText(h) + ' by train', line: 'Train from London to ' + g.city + ' (' + hoursText(h) + ')' }; }
+  if (cc === 'GB' && km < 700 && !northernIreland) { const h = trainHours(km); return { mode: 'train', hours: h, how: hoursText(h) + ' by train', line: 'Train from London to ' + g.city + ' (' + hoursText(h) + ')' }; }
   if (['FR', 'BE', 'NL'].includes(cc) && km < 600) {
     const h = cc === 'NL' ? 4 : km / 165 + 0.3;
     return { mode: 'eurostar', hours: h, how: hoursText(h) + ' by Eurostar', line: 'Eurostar from London St Pancras to ' + g.city + ' (' + hoursText(h) + ')' };
@@ -227,9 +229,9 @@ function tripType(t, km) {
 
 function placeName(t) { return t ? t.title : null; }
 
-function buildDays(g, km, things) {
+function buildDays(g, km, things, place) {
   const show = DAY(g.date);
-  const t = travelFor(g, km);
+  const t = travelFor(g, km, place);
   const type = tripType(t, km).kind;
   const showLine = 'The show: ' + g.artist + (g.venue ? ' at ' + g.venue : '') + (g.time ? ' (' + g.time + ')' : '');
   const pick = i => placeName(things[i]);
@@ -286,7 +288,7 @@ async function fillTrip(g, box) {
   catch (e) { box.textContent = ''; box.append(el('p', 'travel', 'Couldn\'t find ' + g.city + ' on the map right now. Try opening this concert again in a moment.')); box.dataset.loaded = ''; return; }
 
   const km = kmBetween(LONDON, place), mi = Math.round(km * 0.621);
-  const t = travelFor(g, km);
+  const t = travelFor(g, km, place);
   const type = tripType(t, km);
   let things = [];
   let thingsFailed = false;
@@ -296,7 +298,7 @@ async function fillTrip(g, box) {
   const travel = el('p', 'travel');
   travel.textContent = type.kind === 'home'
     ? 'This one is in London, so no train needed. Here\'s an easy evening plan.'
-    : 'About ' + mi.toLocaleString() + ' miles from London, ' + t.how + '. Suggested: ' + type.label.toLowerCase() + '.' + (ccOf(g) !== 'GB' ? ' Bring your passport.' : '');
+    : 'About ' + mi.toLocaleString() + ' miles from London, ' + t.how + '. Suggested: ' + type.label.toLowerCase() + '.' + (ccOf(g) !== 'GB' ? ' Bring your passport.' : t.mode === 'flight' ? ' Bring photo ID for the flight.' : '');
   box.append(travel);
 
   const actions = el('div', 'actions');
@@ -304,7 +306,7 @@ async function fillTrip(g, box) {
   if (g.link) actions.append(link('Tickets', g.link, 'primary'));
   const dest = [g.venue, g.city, ccOf(g) === 'GB' ? 'UK' : place.country].filter(Boolean).join(', ');
   if (t.mode === 'flight') {
-    const out = buildDays(g, km, [])[0].date;
+    const out = buildDays(g, km, [], place)[0].date;
     const ymd = out.getFullYear() + '-' + String(out.getMonth() + 1).padStart(2, '0') + '-' + String(out.getDate()).padStart(2, '0');
     actions.append(link('Flights from London', 'https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights from London to ' + g.city + ' on ' + ymd)));
   } else actions.append(link(type.kind === 'home' ? 'Directions' : 'Route from London', 'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=' + encodeURIComponent('London, UK') + '&destination=' + encodeURIComponent(dest)));
@@ -321,7 +323,7 @@ async function fillTrip(g, box) {
 
   box.append(el('h3', null, 'The plan · ' + type.label));
   const days = el('div', 'days');
-  const plan = buildDays(g, km, things);
+  const plan = buildDays(g, km, things, place);
   plan.forEach((d, i) => {
     const card = el('div', 'dayplan');
     card.append(el('h4', null, (plan.length > 1 ? 'Day ' + (i + 1) + ' · ' : '') + fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })));
