@@ -25,85 +25,72 @@
   .panel { border: 3px solid #B9542F; border-radius: 22px; padding: clamp(24px, 3.4vw, 56px); }
   .kicker { margin: 0; font-size: 18px; font-weight: 700; color: #B9542F; }
   .slide-title { margin: 4px 0 0; font-size: clamp(40px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-  .intro { margin: 12px 0 clamp(24px, 3vw, 40px); max-width: 48rem; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #3A3B42; }
-  .step { display: block; margin: 0 0 12px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; }
-  .step span { color: #B9542F; }
+  .intro { margin: 12px 0 0; max-width: 50rem; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #3A3B42; }
+  .sample-note { margin: 20px 0 0; padding: 12px 16px; border-radius: 12px; background: #FDE9A9; font-size: 15px; line-height: 1.5; }
 
-  /* Search */
-  .search { display: flex; flex-wrap: wrap; gap: 12px; }
-  .search input { flex: 1 1 320px; min-width: 0; min-height: 60px; padding: 0 20px; border: 2px solid #1D1E22; border-radius: 14px; background: #FBF8F6; font: inherit; font-size: 20px; color: #1D1E22; }
-  .search input::placeholder { color: #6A6B72; }
-  .search input:focus { outline: 3px solid #B9542F; outline-offset: 2px; }
-  .btn { min-height: 60px; padding: 0 30px; border: 0; border-radius: 14px; background: #B9542F; color: #fff; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
-  .btn:hover { background: #9E4524; }
-  .btn:disabled { opacity: .6; cursor: progress; }
-  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; color: #4A4B52; }
-  .chip { min-height: 40px; padding: 0 16px; border: 2px solid #1D1E22; border-radius: 999px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .chip:hover { background: #F6F1EE; }
-  .note { margin: 12px 0 0; font-size: 15px; color: #4A4B52; line-height: 1.5; }
-  .error { margin: 14px 0 0; font-size: 16px; font-weight: 700; color: #9E4524; }
-  .status { margin: 14px 0 0; font-size: 16px; font-weight: 600; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: clamp(24px, 3vw, 36px); padding-bottom: 14px; border-bottom: 2px solid #1D1E22; }
+  .toolbar .count { margin: 0 auto 0 0; font-size: 17px; font-weight: 700; }
+  .toolbar label { font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .toolbar select { min-height: 44px; padding: 0 12px; border: 2px solid #1D1E22; border-radius: 10px; background: #fff; font: inherit; font-size: 16px; }
+  .toolbar input[type=checkbox] { width: 20px; height: 20px; accent-color: #B9542F; }
 
-  /* Results */
-  .results { margin-top: clamp(32px, 4vw, 52px); border-radius: 18px; background: #F6F1EE; padding: clamp(20px, 2.6vw, 36px); }
-  .res-head { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; padding-bottom: 14px; border-bottom: 2px solid #1D1E22; }
-  .res-head h2 { margin: 0; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; letter-spacing: -0.015em; }
-  .res-head .sub { margin: 0; font-size: 16px; color: #3A3B42; }
-  .tag { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: #1D1E22; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .03em; vertical-align: middle; }
-  .sample-note { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #FDE9A9; font-size: 15px; line-height: 1.5; }
-  .other-places { margin: 10px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .other-places button { min-height: 36px; padding: 0 12px; border: 1px solid #1D1E22; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  .month { margin-top: 28px; }
+  .month h2 { margin: 0 0 10px; font-size: 24px; font-weight: 800; display: flex; align-items: baseline; gap: 10px; }
+  .month h2 small { font-size: 15px; font-weight: 600; color: #4A4B52; }
 
-  /* Weekend trip dropdown */
-  .trip { margin-top: 20px; border: 2px solid #1D1E22; border-radius: 16px; background: #fff; }
-  .trip > summary { list-style: none; min-height: 64px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; cursor: pointer; }
-  .trip > summary::-webkit-details-marker { display: none; }
-  .trip > summary .chev { margin-left: auto; flex: none; transition: transform .2s ease; }
-  .trip[open] > summary .chev { transform: rotate(180deg); }
-  .trip > summary .plane { flex: none; color: #B9542F; }
-  .trip-body { padding: 0 20px 20px; }
-  .travel { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: #F6F1EE; font-size: 16px; line-height: 1.5; }
-  .things { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-  .thing { display: flex; gap: 14px; padding: 12px; border: 1px solid #E3DDD8; border-radius: 12px; }
-  .thing img, .thing .ph { flex: none; width: 84px; height: 84px; border-radius: 10px; object-fit: cover; background: #EDE6E1; }
-  .thing .t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .thing a { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
-  .thing .kind { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9E4524; }
-  .thing .d { font-size: 14px; line-height: 1.45; color: #3A3B42; }
-  .credit { margin: 12px 0 0; font-size: 13px; color: #4A4B52; }
-
-  /* Concert list */
-  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
-  .filters input[type=search] { flex: 1 1 220px; min-width: 0; width: 100%; min-height: 48px; padding: 0 16px; border: 2px solid #1D1E22; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
-  .filters label.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer; }
-  .filters input[type=checkbox] { width: 20px; height: 20px; accent-color: #B9542F; }
-  #results:focus { outline: none; }
-  .month { margin-top: 26px; }
-  .month h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; display: flex; align-items: baseline; gap: 10px; }
-  .month h3 small { font-size: 15px; font-weight: 600; color: #4A4B52; }
-  ul.shows { list-style: none; margin: 0; padding: 0; }
-  .show { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD8D3; }
-  .day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 74px; border-radius: 12px; background: #1D1E22; color: #fff; line-height: 1.1; }
+  /* One concert = one dropdown */
+  .concert { border: 2px solid #1D1E22; border-radius: 16px; background: #fff; margin-bottom: 14px; }
+  .concert[open] { border-color: #B9542F; box-shadow: 0 0 0 1px #B9542F; }
+  .concert > summary { list-style: none; display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 14px 18px; cursor: pointer; }
+  .concert > summary::-webkit-details-marker { display: none; }
+  .day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 76px; border-radius: 12px; background: #1D1E22; color: #fff; line-height: 1.1; }
   .day.wknd { background: #B9542F; }
-  .day b { font-size: 26px; }
+  .day b { font-size: 28px; }
   .day span { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-  .show .n { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
-  .show .v { font-size: 15px; color: #3A3B42; margin-top: 2px; overflow-wrap: anywhere; }
-  .show .g { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid #CFC7C1; font-size: 12px; font-weight: 600; }
-  .tickets { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid #1D1E22; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; background: #fff; }
-  .tickets:hover { background: #1D1E22; color: #fff; }
+  .who { font-weight: 800; font-size: clamp(19px, 1.8vw, 24px); overflow-wrap: anywhere; }
+  .where { margin-top: 3px; font-size: 15px; color: #3A3B42; overflow-wrap: anywhere; }
+  .badge { display: inline-block; margin-top: 7px; padding: 2px 10px; border-radius: 999px; background: #F6F1EE; border: 1px solid #DDD3CC; font-size: 13px; font-weight: 700; }
+  .plan-label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #B9542F; color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .plan-label svg { transition: transform .2s ease; }
+  .concert[open] .plan-label svg { transform: rotate(180deg); }
+
+  .trip { padding: 4px 18px 22px; border-top: 1px solid #E3DDD8; }
+  .trip h3 { margin: 18px 0 8px; font-size: 19px; font-weight: 800; }
+  .travel { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: #F6F1EE; font-size: 16px; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .act { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid #1D1E22; background: #fff; color: #1D1E22; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
+  .act:hover { background: #1D1E22; color: #fff; }
+  .act.primary { background: #B9542F; border-color: #B9542F; color: #fff; }
+  .act.primary:hover { background: #9E4524; border-color: #9E4524; }
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+  .dayplan { border-radius: 14px; background: #F6F1EE; padding: 14px 16px; }
+  .dayplan h4 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+  .dayplan ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .dayplan li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.45; }
+  .dayplan li b { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #9E4524; padding-top: 2px; }
+  .dayplan li.show { font-weight: 700; }
+  .heads-up { margin: 10px 0 0; font-size: 14px; color: #3A3B42; }
+  .things { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .thing { display: flex; gap: 12px; padding: 10px; border: 1px solid #E3DDD8; border-radius: 12px; }
+  .thing img, .thing .ph { flex: none; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: #EDE6E1; }
+  .thing .t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .thing a { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+  .thing .kind { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9E4524; }
+  .thing .d { font-size: 13px; line-height: 1.4; color: #3A3B42; }
+  .muted { margin: 8px 0 0; font-size: 14px; color: #4A4B52; }
   .empty { padding: 18px 0 4px; font-size: 16px; color: #3A3B42; }
 
   footer { background: #1D1E22; color: #fff; }
   footer .wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 16px; }
   footer .name { font-weight: 800; font-size: 20px; }
   footer .copy { color: #C9C9C4; }
-  @media (max-width: 560px) {
-    .show { grid-template-columns: 60px minmax(0, 1fr); }
-    .day { height: 60px; }
-    .show .tickets { grid-column: 2; justify-self: start; }
+  @media (max-width: 640px) {
+    .concert > summary { grid-template-columns: 62px minmax(0, 1fr); gap: 14px; }
+    .day { height: 62px; }
+    .plan-label { grid-column: 2; justify-self: start; }
+    .dayplan li { grid-template-columns: 1fr; gap: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .trip > summary .chev { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .plan-label svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -121,55 +108,16 @@
     <section class="panel" aria-labelledby="solution-title">
       <p class="kicker">Card 1 · The solution</p>
       <h1 id="solution-title" class="slide-title">Concert Trip Planner</h1>
-      <p class="intro">Home base is London. Type in a UK city to see every gig there through June 2027, then turn it into a weekend trip.</p>
+      <p class="intro">The UK concerts I want to go to before June 2027. Open any concert to get a small trip planned around it, starting from my home base in London.</p>
+      <p class="sample-note" id="sample-note" hidden>Some of these are <strong>example concerts</strong> while I add my real ones. The trip plans, distances and places to visit are real.</p>
 
-      <form id="search-form" novalidate>
-        <label class="step" for="place"><span>1.</span> Where do you want to go?</label>
-        <div class="search">
-          <input id="place" type="text" placeholder="Type a UK city, like Manchester or Glasgow" autocomplete="off" spellcheck="false">
-          <button class="btn" type="submit" id="go">Find concerts</button>
-        </div>
-        <div class="picks"><span>Try:</span>
-          <button class="chip" type="button">Manchester</button>
-          <button class="chip" type="button">Liverpool</button>
-          <button class="chip" type="button">Brighton</button>
-          <button class="chip" type="button">Bristol</button>
-          <button class="chip" type="button">Edinburgh</button>
-          <button class="chip" type="button">Glasgow</button>
-        </div>
-        <p class="error" id="error" role="alert" hidden></p>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-      </form>
-
-      <section class="results" id="results" aria-labelledby="res-title" tabindex="-1" hidden>
-        <div class="res-head">
-          <h2 id="res-title"><span class="step" style="display:inline;color:#B9542F">2.</span> <span id="res-place"></span><span class="tag" id="sample-tag" hidden>SAMPLE</span></h2>
-          <p class="sub" id="res-sub"></p>
-        </div>
-        <p class="other-places" id="other-places" hidden></p>
-        <p class="sample-note" id="sample-note" hidden>These are <strong>made-up sample concerts</strong>, because the live concert search isn't connected yet. Add a free Skiddle key to <code>config.js</code> to see real ones. The weekend-trip ideas below are real.</p>
-
-        <details class="trip" id="trip">
-          <summary>
-            <svg class="plane" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
-            <span id="trip-title">Make it a weekend trip</span>
-            <svg class="chev" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </summary>
-          <div class="trip-body">
-            <p class="travel" id="travel"></p>
-            <p class="status" id="things-status" style="margin:0 0 10px"></p>
-            <ul class="things" id="things"></ul>
-            <p class="credit">Places and descriptions from Wikipedia.</p>
-          </div>
-        </details>
-
-        <div class="filters">
-          <input type="search" id="filter" placeholder="Filter by artist, venue or genre" aria-label="Filter concerts by artist, venue or genre">
-          <label class="check"><input type="checkbox" id="weekends"> Weekends only (Fri–Sun)</label>
-        </div>
-        <div id="months"></div>
-        <p class="credit" id="tm-credit" hidden>Concert listings from <a href="https://www.skiddle.com" target="_blank" rel="noopener">Skiddle</a>.</p>
-      </section>
+      <div class="toolbar">
+        <p class="count" id="count"></p>
+        <label>City <select id="city"><option value="">All cities</option></select></label>
+        <label><input type="checkbox" id="weekends"> Weekends only</label>
+      </div>
+      <div id="list"></div>
+      <p class="muted">Places and descriptions from Wikipedia. Train times are rough estimates, so check before you book.</p>
     </section>
   </main>
 
@@ -181,32 +129,31 @@
   </footer>
 </div>
 
-<script src="config.js"></script>
+<script src="concerts.js"></script>
 <script>
-const KEY = ((window.CONCERT_CONFIG && window.CONCERT_CONFIG.skiddleKey) || '').trim();
 const LONDON = { lat: 51.5072, lon: -0.1276 };
-const END_LABEL = 'June 30, 2027';
-const END_ISO = '2027-06-30T23:59:59Z';
-
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const DAY = d => new Date(d + 'T12:00:00');
+const fmt = (d, o) => d.toLocaleDateString('en-GB', o);
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const isWeekend = d => [5, 6, 0].includes(d.getDay());
 
-// ---------- Finding the place ----------
-async function findPlaces(query) {
-  const [name, ...rest] = query.split(',').map(s => s.trim());
-  const hint = rest.join(' ').toLowerCase();
-  const url = 'https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&countryCode=GB&name=' + encodeURIComponent(name);
-  const r = await fetch(url);
-  if (!r.ok) throw new Error('place search failed');
-  let list = ((await r.json()).results || []).map(p => ({
-    name: p.name, lat: p.latitude, lon: p.longitude, country: p.country || '', cc: p.country_code || '', region: p.admin1 || ''
-  }));
-  if (hint) list.sort((a, b) => matches(b, hint) - matches(a, hint));
-  return list;
+const concerts = (window.CONCERTS || [])
+  .filter(g => g && g.artist && g.city && /^\d{4}-\d{2}-\d{2}$/.test(g.date || ''))
+  .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+
+// ---------- Places (Open-Meteo geocoder, UK only) ----------
+const placeCache = {};
+function findCity(city) {
+  if (!placeCache[city]) {
+    placeCache[city] = fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&countryCode=GB&name=' + encodeURIComponent(city))
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => { const p = (d.results || [])[0]; if (!p) throw new Error('not found'); return { lat: p.latitude, lon: p.longitude, name: p.name }; })
+      .catch(e => { delete placeCache[city]; throw e; });
+  }
+  return placeCache[city];
 }
-const matches = (p, hint) => ((p.country + ' ' + p.region + ' ' + p.cc).toLowerCase().includes(hint) ? 1 : 0);
-const placeLabel = p => [p.name, p.region && p.region !== p.name ? p.region : '', p.country].filter(Boolean).join(', ');
 
 function kmBetween(a, b) {
   const R = 6371, rad = x => x * Math.PI / 180;
@@ -214,260 +161,224 @@ function kmBetween(a, b) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
   return Math.round(2 * R * Math.asin(Math.sqrt(h)));
 }
-
-function travelNote(place) {
-  const km = kmBetween(LONDON, place);
-  const mi = Math.round(km * 0.621);
-  if (km < 30) return 'This is home base. No travel needed, so here\'s what\'s around London.';
-  const hours = km / 140 + 0.3; // rough UK train time from London
-  const half = Math.max(1, Math.round(hours * 2) / 2);
-  const time = hours < 0.7 ? 'under an hour' : 'roughly ' + String(half).replace('.5', '½') + (half === 1 ? ' hour' : ' hours');
-  const dist = 'About ' + mi.toLocaleString() + ' miles (' + km.toLocaleString() + ' km) from London, ' + time + ' by train. ';
-  if (km < 120) return dist + 'Close enough for a day trip.';
-  if (km < 450) return dist + 'An easy weekend away.';
-  return dist + 'Worth a full weekend, or a short flight from London.';
+function trainHours(km) { return km / 140 + 0.3; } // rough UK train time from London
+function hoursText(h) {
+  if (h < 0.7) return 'under an hour';
+  const half = Math.max(1, Math.round(h * 2) / 2);
+  return 'about ' + String(half).replace('.5', '½') + (half === 1 ? ' hour' : ' hours');
 }
 
-// ---------- Concerts (Skiddle API, UK only) ----------
-const SKIP = /\b(vip|package|parking|upgrade|hospitality|add-?on|voucher|gift card|fast ?track|cloakroom)\b/i;
-
-async function fetchConcerts(place) {
-  const today = new Date().toISOString().slice(0, 10);
-  const out = [], seen = new Set();
-  for (let page = 0; page < 5; page++) {
-    const params = new URLSearchParams({
-      api_key: KEY, latitude: String(place.lat), longitude: String(place.lon), radius: '15',
-      eventcode: 'LIVE', minDate: today, maxDate: '2027-06-30', order: 'date',
-      limit: '100', offset: String(page * 100)
-    });
-    const r = await fetch('https://www.skiddle.com/api/v1/events/search/?' + params);
-    if (r.status === 401 || r.status === 403) throw new Error('The Skiddle key in config.js was not accepted.');
-    if (!r.ok) throw new Error('Skiddle returned an error (' + r.status + ').');
-    const data = await r.json();
-    if (data.error && String(data.error) !== '0') throw new Error('Skiddle said: ' + (data.errormessage || 'the key in config.js was not accepted') + '.');
-    const results = data.results || [];
-    for (const e of results) {
-      const name = (e.eventname || '').trim();
-      if (!e.date || String(e.cancelled) === '1' || SKIP.test(name)) continue;
-      const venue = e.venue || {};
-      const key = (name + '|' + e.date + '|' + venue.name).toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const time = (e.openingtimes && e.openingtimes.doorsopen) || (e.startdate || '').slice(11, 16);
-      out.push({
-        name, date: e.date, time: time && time !== '00:00' ? time : '',
-        venue: venue.name || '', city: venue.town || '', genre: (e.genres && e.genres[0] && e.genres[0].name) || '',
-        url: e.link || '', note: e.entryprice ? 'from ' + (/^\d/.test(e.entryprice) ? '£' : '') + e.entryprice : ''
-      });
-    }
-    if (results.length < 100 || out.length >= 450) break;
-  }
-  return out;
-}
-
-// Made-up concerts used only until a Skiddle key is added.
-function sampleConcerts(place) {
-  const acts = ['The Velvet Hours', 'Nova Lane', 'Paper Satellites', 'Midnight Orchard', 'Lumen & the Tide', 'Cassette Hearts', 'Golden Static', 'Wildflower Radio', 'The Northern Lights Club', 'Juniper Avenue', 'Echo Harbour', 'Sundial'];
-  const genres = ['Pop', 'Indie', 'Rock', 'Electronic', 'Hip-Hop/Rap', 'Alternative', 'R&B', 'Folk'];
-  const venues = ['City Arena', 'The Grand Hall', 'Riverside Club', 'Old Town Theatre', 'Warehouse 9'];
-  let seed = [...place.name].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  const today = new Date(); const end = new Date('2027-06-30');
-  const list = [];
-  for (let d = new Date(today); d <= end; d.setDate(d.getDate() + 3 + Math.floor(rnd() * 9))) {
-    list.push({
-      name: acts[Math.floor(rnd() * acts.length)], date: d.toISOString().slice(0, 10), time: ['19:00', '19:30', '20:00'][Math.floor(rnd() * 3)],
-      venue: place.name + ' ' + venues[Math.floor(rnd() * venues.length)], city: place.name,
-      genre: genres[Math.floor(rnd() * genres.length)], url: '', note: ''
-    });
-  }
-  return list;
-}
-
-// ---------- Things to do (Wikipedia, places near the city) ----------
+// ---------- Things to do (Wikipedia, near the city) ----------
 const KINDS = [
   ['Museum', /museum/i], ['Gallery', /gallery|art centre|art center/i], ['Park', /\bpark\b|garden|botanic/i],
-  ['Church', /cathedral|church|basilica|abbey|chapel|minster|mosque|synagogue/i], ['Castle', /castle|palace|fort\b|fortress|château/i],
-  ['Landmark', /tower|bridge|monument|memorial|statue|landmark|arch\b|gate\b/i], ['Market', /market|shopping/i],
-  ['Square', /\bsquare\b|plaza|piazza|platz/i], ['Theatre', /theatre|theater|opera|concert hall/i],
-  ['Outdoors', /beach|lake|river|canal|hill|island|viewpoint/i], ['Zoo', /zoo|aquarium/i], ['Historic', /historic|heritage|old town|ruins/i]
+  ['Church', /cathedral|church|basilica|abbey|chapel|minster/i],
+  ['Landmark', /tower|bridge|monument|memorial|statue|landmark|pier|arch\b/i], ['Castle', /castle|fort\b|fortress/i],
+  ['Palace', /palace|royal residence|stately home/i], ['Market', /market|shopping|arcade/i],
+  ['Square', /\bsquare\b|plaza/i], ['Theatre', /theatre|theater|opera|concert hall/i],
+  ['Outdoors', /beach|lake|river|canal|hill|island|viewpoint|seafront|promenade/i], ['Zoo', /zoo|aquarium/i], ['Historic', /historic|heritage|old town|ruins/i]
 ];
-const NOT_THINGS = /station|railway|metro|subway|tram|bus |road|street|avenue|motorway|school|university|college|hospital|company|hotel|airport|constituency|ward|district of|electoral|football club|tower block|office/i;
-
-async function fetchThings(place) {
-  const base = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
-  const geo = await fetch(base + 'action=query&list=geosearch&gsradius=10000&gslimit=80&gscoord=' + place.lat + '%7C' + place.lon);
-  if (!geo.ok) throw new Error('wikipedia');
-  const hits = ((await geo.json()).query || {}).geosearch || [];
-  const titles = hits.slice(0, 50).map(h => h.title);
-  if (!titles.length) return [];
-  const det = await fetch(base + 'action=query&prop=description%7Cpageimages&piprop=thumbnail&pithumbsize=200&titles=' + encodeURIComponent(titles.join('|')));
-  const pages = (((await det.json()).query || {}).pages) || [];
-  const byTitle = Object.fromEntries(pages.map(p => [p.title, p]));
-  const things = [];
-  hits.slice(0, 50).forEach((h, i) => {
-    const p = byTitle[h.title];
-    if (!p || p.missing) return;
-    const text = h.title + ' ' + (p.description || '');
-    if (NOT_THINGS.test(text)) return;
-    const kind = KINDS.find(([, re]) => re.test(text));
-    if (!kind) return;
-    things.push({ title: h.title, desc: p.description || '', kind: kind[0], img: p.thumbnail && p.thumbnail.source, rank: i - (p.thumbnail ? 20 : 0) });
-  });
-  return things.sort((a, b) => a.rank - b.rank).slice(0, 10);
+const NOT_THINGS = /station|railway|metro|subway|tram|bus |road|street|avenue|motorway|school|university|college|hospital|company|hotel|airport|constituency|ward\b|district of|electoral|football club|office|pub\b/i;
+const thingsCache = {};
+function thingsNear(city, place) {
+  if (!thingsCache[city]) thingsCache[city] = (async () => {
+    const base = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
+    const geo = await fetch(base + 'action=query&list=geosearch&gsradius=10000&gslimit=80&gscoord=' + place.lat + '%7C' + place.lon);
+    if (!geo.ok) throw new Error('wikipedia');
+    const hits = (((await geo.json()).query || {}).geosearch || []).slice(0, 50);
+    if (!hits.length) return [];
+    const det = await fetch(base + 'action=query&prop=description%7Cpageimages&piprop=thumbnail&pithumbsize=200&titles=' + encodeURIComponent(hits.map(h => h.title).join('|')));
+    const pages = (((await det.json()).query || {}).pages) || [];
+    const byTitle = Object.fromEntries(pages.map(p => [p.title, p]));
+    const out = [];
+    hits.forEach((h, i) => {
+      const p = byTitle[h.title];
+      if (!p || p.missing) return;
+      const text = h.title + ' ' + (p.description || '');
+      if (NOT_THINGS.test(text)) return;
+      const kind = KINDS.find(([, re]) => re.test(text));
+      if (kind) out.push({ title: h.title, desc: p.description || '', kind: kind[0], img: p.thumbnail && p.thumbnail.source, rank: i - (p.thumbnail ? 20 : 0) });
+    });
+    return out.sort((a, b) => a.rank - b.rank).slice(0, 8);
+  })().catch(e => { delete thingsCache[city]; throw e; });
+  return thingsCache[city];
 }
 
-// ---------- Showing results ----------
-let current = { place: null, concerts: [] };
+// ---------- The trip plan ----------
+function tripType(km) {
+  if (km < 30) return { kind: 'home', label: 'Home base' };
+  const h = trainHours(km);
+  if (h < 1.4) return { kind: 'day', label: 'Day trip' };
+  if (h < 3.6) return { kind: 'one', label: '1 night' };
+  return { kind: 'two', label: '2 nights' };
+}
 
-function renderConcerts() {
-  const q = $('filter').value.trim().toLowerCase();
-  const wkOnly = $('weekends').checked;
-  const list = current.concerts.filter(c => {
-    const dow = new Date(c.date + 'T12:00:00').getDay();
-    if (wkOnly && !(dow === 5 || dow === 6 || dow === 0)) return false;
-    return !q || (c.name + ' ' + c.venue + ' ' + c.genre).toLowerCase().includes(q);
-  });
-  const wrap = $('months');
-  wrap.textContent = '';
-  if (!list.length) {
-    wrap.append(el('p', 'empty', current.concerts.length ? 'No concerts match that filter.' : 'No concerts found here through ' + END_LABEL + '. Try a bigger city nearby.'));
-    return;
+function placeName(t) { return t ? t.title : null; }
+
+function buildDays(g, km, things) {
+  const show = DAY(g.date);
+  const type = tripType(km).kind;
+  const h = hoursText(trainHours(km));
+  const showLine = 'The show: ' + g.artist + (g.venue ? ' at ' + g.venue : '') + (g.time ? ' (' + g.time + ')' : '');
+  const pick = i => placeName(things[i]);
+  const see = (...idx) => { const names = idx.map(pick).filter(Boolean); return names.length ? 'Visit ' + names.join(' and ') : 'Wander the centre and grab food'; };
+  const L = (when, what, cls) => ({ when, what, cls });
+
+  if (type === 'home') return [{ date: show, items: [
+    L('Afternoon', see(0)), L('Evening', 'Tube or bus to ' + (g.venue || 'the venue')), L('Night', showLine, 'show')
+  ] }];
+  if (type === 'day') return [{ date: show, items: [
+    L('Midday', 'Train from London to ' + g.city + ' (' + h + ')'),
+    L('Afternoon', see(0, 1)), L('Dinner', 'Eat near ' + (g.venue || 'the venue')),
+    L('Evening', showLine, 'show'), L('Late', 'Last train back to London. Check the time before you book')
+  ] }];
+  if (type === 'one') return [
+    { date: show, items: [
+      L('Morning', 'Train from London to ' + g.city + ' (' + h + ')'), L('Afternoon', see(0, 1)),
+      L('Evening', showLine, 'show'), L('Night', 'Stay near ' + (g.venue || 'the venue'))
+    ] },
+    { date: addDays(show, 1), items: [ L('Morning', see(2)), L('Afternoon', (pick(3) ? see(3) + ', then t' : 'T') + 'rain home to London') ] }
+  ];
+  return [
+    { date: addDays(show, -1), items: [ L('Morning', 'Train or short flight from London to ' + g.city + ' (' + h + ' by train)'), L('Afternoon', see(0)), L('Night', 'Check in and explore') ] },
+    { date: show, items: [ L('Daytime', see(1, 2)), L('Evening', showLine, 'show') ] },
+    { date: addDays(show, 1), items: [ L('Morning', see(3)), L('Afternoon', 'Head home to London') ] }
+  ];
+}
+
+function icsFor(g) {
+  const pad = n => String(n).padStart(2, '0');
+  const d = g.date.replace(/-/g, '');
+  let start, end;
+  if (g.time) {
+    const [hh, mm] = g.time.split(':').map(Number);
+    start = 'DTSTART;TZID=Europe/London:' + d + 'T' + pad(hh) + pad(mm) + '00';
+    end = 'DTEND;TZID=Europe/London:' + d + 'T' + pad(Math.min(hh + 3, 23)) + pad(mm) + '00';
+  } else {
+    start = 'DTSTART;VALUE=DATE:' + d;
+    const next = addDays(DAY(g.date), 1);
+    end = 'DTEND;VALUE=DATE:' + next.getFullYear() + pad(next.getMonth() + 1) + pad(next.getDate());
   }
-  const groups = {};
-  list.forEach(c => (groups[c.date.slice(0, 7)] = groups[c.date.slice(0, 7)] || []).push(c));
-  Object.keys(groups).sort().forEach(ym => {
-    const sec = el('section', 'month');
-    const label = new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-    const h = el('h3', null, label + ' ');
-    h.append(el('small', null, groups[ym].length + (groups[ym].length === 1 ? ' concert' : ' concerts')));
-    const ul = el('ul', 'shows');
-    groups[ym].forEach(c => {
-      const d = new Date(c.date + 'T12:00:00');
-      const dow = d.getDay();
-      const li = el('li', 'show');
-      const day = el('div', 'day' + (dow === 5 || dow === 6 || dow === 0 ? ' wknd' : ''));
-      day.append(el('span', null, d.toLocaleDateString('en-GB', { weekday: 'short' })), el('b', null, String(d.getDate())));
-      const info = el('div');
-      info.append(el('div', 'n', c.name));
-      info.append(el('div', 'v', [c.venue, c.city !== current.place.name ? c.city : '', c.time, c.note].filter(Boolean).join(' · ')));
-      if (c.genre) info.append(el('span', 'g', c.genre));
-      li.append(day, info);
-      if (c.url) {
-        const a = el('a', 'tickets', 'Tickets');
-        a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
-        a.setAttribute('aria-label', 'Tickets for ' + c.name + ' on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }));
-        li.append(a);
-      }
-      ul.append(li);
+  const esc = s => String(s).replace(/[\\,;]/g, m => '\\' + m);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Concert Trip Planner//EN', 'BEGIN:VEVENT',
+    'UID:' + d + '-' + g.artist.replace(/\W+/g, '') + '@concert-trip-planner', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+    start, end, 'SUMMARY:' + esc(g.artist + ' live'), 'LOCATION:' + esc([g.venue, g.city].filter(Boolean).join(', ')),
+    'DESCRIPTION:' + esc('Tickets: ' + g.link), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+async function fillTrip(g, box) {
+  box.textContent = '';
+  box.append(el('p', 'muted', 'Planning your trip to ' + g.city + '…'));
+  let place;
+  try { place = await findCity(g.city); }
+  catch (e) { box.textContent = ''; box.append(el('p', 'travel', 'Couldn\'t find ' + g.city + ' on the map right now. Try opening this concert again in a moment.')); box.dataset.loaded = ''; return; }
+
+  const km = kmBetween(LONDON, place), mi = Math.round(km * 0.621);
+  const type = tripType(km);
+  let things = [];
+  let thingsFailed = false;
+  try { things = await thingsNear(g.city, place); } catch (e) { thingsFailed = true; }
+
+  box.textContent = '';
+  const travel = el('p', 'travel');
+  travel.textContent = type.kind === 'home'
+    ? 'This one is in London, so no train needed. Here\'s an easy evening plan.'
+    : 'About ' + mi.toLocaleString() + ' miles from London, ' + hoursText(trainHours(km)) + ' by train. Suggested: ' + type.label.toLowerCase() + '.';
+  box.append(travel);
+
+  const actions = el('div', 'actions');
+  const link = (text, href, cls) => { const a = el('a', 'act' + (cls ? ' ' + cls : ''), text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  if (g.link) actions.append(link('Tickets', g.link, 'primary'));
+  const dest = [g.venue, g.city, 'UK'].filter(Boolean).join(', ');
+  actions.append(link(type.kind === 'home' ? 'Directions' : 'Route from London', 'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=' + encodeURIComponent('London, UK') + '&destination=' + encodeURIComponent(dest)));
+  if (type.kind === 'one' || type.kind === 'two') actions.append(link('Places to stay nearby', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('hotels near ' + dest)));
+  const cal = el('button', 'act', 'Add to calendar');
+  cal.type = 'button';
+  cal.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([icsFor(g)], { type: 'text/calendar' }));
+    const a = document.createElement('a'); a.href = url; a.download = g.artist.replace(/[^\w]+/g, '-') + '-' + g.date + '.ics';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  actions.append(cal);
+  box.append(actions);
+
+  box.append(el('h3', null, 'The plan · ' + type.label));
+  const days = el('div', 'days');
+  const plan = buildDays(g, km, things);
+  plan.forEach((d, i) => {
+    const card = el('div', 'dayplan');
+    card.append(el('h4', null, (plan.length > 1 ? 'Day ' + (i + 1) + ' · ' : '') + fmt(d.date, { weekday: 'long', day: 'numeric', month: 'long' })));
+    const ol = el('ol');
+    d.items.forEach(it => { const li = el('li', it.cls || null); li.append(el('b', null, it.when), el('span', null, it.what)); ol.append(li); });
+    card.append(ol);
+    days.append(card);
+  });
+  box.append(days);
+  const last = plan[plan.length - 1].date;
+  if (type.kind !== 'home' && type.kind !== 'day' && ![0, 6].includes(last.getDay())) {
+    box.append(el('p', 'heads-up', 'Heads up: you\'d travel back on a ' + fmt(last, { weekday: 'long' }) + ', so check it doesn\'t clash with class.'));
+  }
+
+  box.append(el('h3', null, 'Things to do in ' + g.city));
+  if (thingsFailed) box.append(el('p', 'muted', 'Couldn\'t load places right now. Try again in a moment.'));
+  else if (!things.length) box.append(el('p', 'muted', 'Couldn\'t find landmarks listed near ' + g.city + '.'));
+  else {
+    const ul = el('ul', 'things');
+    things.forEach(t => {
+      const li = el('li', 'thing');
+      if (t.img) { const img = el('img'); img.src = t.img; img.alt = ''; img.loading = 'lazy'; li.append(img); } else li.append(el('div', 'ph'));
+      const b = el('div', 't');
+      b.append(el('span', 'kind', t.kind));
+      const a = el('a', null, t.title); a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.title.replace(/ /g, '_')); a.target = '_blank'; a.rel = 'noopener';
+      b.append(a);
+      if (t.desc) b.append(el('span', 'd', t.desc.charAt(0).toUpperCase() + t.desc.slice(1)));
+      li.append(b); ul.append(li);
     });
-    sec.append(h, ul);
+    box.append(ul);
+  }
+}
+
+// ---------- The concert list ----------
+function render() {
+  const city = $('city').value, wk = $('weekends').checked;
+  const list = concerts.filter(g => (!city || g.city === city) && (!wk || isWeekend(DAY(g.date))));
+  $('count').textContent = list.length + (list.length === 1 ? ' concert' : ' concerts') + (city ? ' in ' + city : '');
+  const wrap = $('list');
+  wrap.textContent = '';
+  if (!list.length) { wrap.append(el('p', 'empty', concerts.length ? 'No concerts match that filter.' : 'No concerts added yet.')); return; }
+  const groups = {};
+  list.forEach(g => (groups[g.date.slice(0, 7)] = groups[g.date.slice(0, 7)] || []).push(g));
+  Object.keys(groups).forEach(ym => {
+    const sec = el('section', 'month');
+    const h = el('h2', null, fmt(DAY(ym + '-15'), { month: 'long', year: 'numeric' }) + ' ');
+    h.append(el('small', null, groups[ym].length + (groups[ym].length === 1 ? ' concert' : ' concerts')));
+    sec.append(h);
+    groups[ym].forEach(g => {
+      const d = DAY(g.date);
+      const det = el('details', 'concert');
+      const sum = el('summary');
+      const day = el('div', 'day' + (isWeekend(d) ? ' wknd' : ''));
+      day.append(el('span', null, fmt(d, { weekday: 'short' })), el('b', null, String(d.getDate())));
+      const info = el('div');
+      info.append(el('div', 'who', g.artist), el('div', 'where', [g.venue, g.city, g.time].filter(Boolean).join(' · ')));
+      info.append(el('span', 'badge', g.city === 'London' ? 'Home base' : 'Trip to ' + g.city));
+      const lab = el('span', 'plan-label');
+      lab.append('Plan a trip');
+      lab.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+      sum.append(day, info, lab);
+      const box = el('div', 'trip');
+      det.append(sum, box);
+      det.addEventListener('toggle', () => { if (det.open && !box.dataset.loaded) { box.dataset.loaded = '1'; fillTrip(g, box); } });
+      sec.append(det);
+    });
     wrap.append(sec);
   });
 }
 
-async function loadThings(place) {
-  $('things').textContent = '';
-  $('things-status').textContent = 'Finding things to do around ' + place.name + '…';
-  try {
-    const things = await fetchThings(place);
-    if (current.place !== place) return;
-    $('things-status').textContent = things.length ? '' : 'Couldn\'t find landmarks listed near ' + place.name + '.';
-    things.forEach(t => {
-      const li = el('li', 'thing');
-      if (t.img) { const img = el('img'); img.src = t.img; img.alt = ''; img.loading = 'lazy'; li.append(img); }
-      else li.append(el('div', 'ph'));
-      const box = el('div', 't');
-      box.append(el('span', 'kind', t.kind));
-      const a = el('a', null, t.title);
-      a.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.title.replace(/ /g, '_'));
-      a.target = '_blank'; a.rel = 'noopener';
-      box.append(a);
-      if (t.desc) box.append(el('span', 'd', t.desc.charAt(0).toUpperCase() + t.desc.slice(1)));
-      li.append(box);
-      $('things').append(li);
-    });
-  } catch (e) {
-    if (current.place === place) $('things-status').textContent = 'Couldn\'t load things to do right now. Try again in a moment.';
-  }
-}
-
-async function showPlace(place, others) {
-  current = { place, concerts: [] };
-  $('res-place').textContent = 'Concerts in ' + place.name;
-  $('res-sub').textContent = placeLabel(place) + ' · now → ' + END_LABEL;
-  const op = $('other-places');
-  op.textContent = '';
-  if (others && others.length) {
-    op.append(el('span', null, 'Not the right place?'));
-    others.forEach(o => { const b = el('button', null, placeLabel(o)); b.type = 'button'; b.addEventListener('click', () => showPlace(o, null)); op.append(b); });
-  }
-  op.hidden = !(others && others.length);
-  $('trip-title').textContent = kmBetween(LONDON, place) < 30 ? 'Things to do around London' : 'Make it a weekend trip to ' + place.name;
-  $('travel').textContent = travelNote(place);
-  $('trip').open = false;
-  $('things').textContent = '';
-  $('things-status').textContent = '';
-  $('trip').dataset.loaded = '';
-  $('filter').value = '';
-  $('weekends').checked = false;
-  $('months').textContent = '';
-  $('results').hidden = false;
-  history.replaceState(null, '', '?place=' + encodeURIComponent(place.name));
-
-  const sample = !KEY;
-  $('sample-tag').hidden = !sample;
-  $('sample-note').hidden = !sample;
-  $('tm-credit').hidden = sample;
-  setStatus('Looking for concerts in ' + place.name + '…');
-  try {
-    const concerts = sample ? sampleConcerts(place) : await fetchConcerts(place);
-    if (current.place !== place) return;
-    current.concerts = concerts;
-    setStatus('');
-    $('res-sub').textContent = placeLabel(place) + ' · ' + concerts.length + (concerts.length === 1 ? ' concert' : ' concerts') + ' from now to ' + END_LABEL;
-    renderConcerts();
-  } catch (e) {
-    if (current.place !== place) return;
-    setStatus('');
-    showError(e.message && /Skiddle/.test(e.message) ? e.message : 'Couldn\'t load concerts right now. Check your connection and try again.');
-  }
-  $('results').focus({ preventScroll: true });
-  $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-}
-
-function showError(t) { $('error').textContent = t; $('error').hidden = !t; }
-function setStatus(t) { $('status').textContent = t; }
-
-async function search(query) {
-  query = query.trim();
-  if (!query) return showError('Type a UK city first, like Manchester or Glasgow.');
-  showError('');
-  $('go').disabled = true;
-  setStatus('Finding ' + query + '…');
-  try {
-    const places = await findPlaces(query);
-    if (!places.length) { setStatus(''); return showError('Couldn\'t find "' + query + '". in the UK. Try a city name, like Manchester or Glasgow.'); }
-    await showPlace(places[0], places.slice(1, 4));
-  } catch (e) {
-    setStatus('');
-    showError('Couldn\'t search for places right now. Check your connection and try again.');
-  } finally {
-    $('go').disabled = false;
-  }
-}
-
-$('search-form').addEventListener('submit', e => { e.preventDefault(); search($('place').value); });
-$('place').addEventListener('input', () => showError(''));
-document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { $('place').value = b.textContent; search(b.textContent); }));
-$('filter').addEventListener('input', renderConcerts);
-$('weekends').addEventListener('change', renderConcerts);
-$('trip').addEventListener('toggle', () => {
-  if ($('trip').open && !$('trip').dataset.loaded && current.place) { $('trip').dataset.loaded = '1'; loadThings(current.place); }
-});
-
-const startPlace = new URLSearchParams(location.search).get('place');
-if (startPlace) { $('place').value = startPlace; search(startPlace); }
+[...new Set(concerts.map(g => g.city))].sort().forEach(c => { const o = el('option', null, c); o.value = c; $('city').append(o); });
+$('sample-note').hidden = !concerts.some(g => g.sample);
+$('city').addEventListener('change', render);
+$('weekends').addEventListener('change', render);
+render();
 </script>
 </body>
 </html>
