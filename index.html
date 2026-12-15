@@ -27,7 +27,7 @@
 
   /* Cards: buttons that open a panel below */
   .cards { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 36px); }
-  .card { display: block; width: 100%; padding: clamp(28px, 3vw, 46px) clamp(28px, 3vw, 48px); border: 0; border-radius: 22px; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .card { display: block; text-decoration: none; width: 100%; padding: clamp(28px, 3vw, 46px) clamp(28px, 3vw, 48px); border: 0; border-radius: 22px; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
   .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.22); }
   .card:focus-visible { outline: 4px solid #1D1E22; outline-offset: 4px; }
   .card.rust { background: #B9542F; }
@@ -89,6 +89,9 @@
   .cat-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
   .cat ul.mails { padding: 0 4px 12px 20px; border-left: 4px solid #B9542F; margin: 0 0 14px 4px; }
 
+  .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid #1D1E22; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; margin-bottom: clamp(24px, 3vw, 40px); }
+  .back:hover { background: #F6F1EE; }
+  .back:focus-visible { outline: 3px solid #B9542F; outline-offset: 3px; }
   footer { background: #1D1E22; color: #fff; }
   footer .wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 16px; }
   footer .name { font-weight: 800; font-size: 20px; }
@@ -123,94 +126,19 @@
         </section>
       </div>
 
-      <div class="cards">
-        <button class="card rust" type="button" id="card-solution" aria-expanded="false" aria-controls="solution">
+      <nav class="cards" aria-label="Project">
+        <a class="card rust" href="solution.html">
           <span class="label">Card 1</span>
           <span class="head">The solution <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 5l7 7-7 7"/></svg></span>
           <span class="desc">Opens my Email Sorter. Paste in unread emails and watch them get sorted.</span>
-        </button>
-        <button class="card dark" type="button" id="card-takeaways" aria-expanded="false" aria-controls="takeaways">
+        </a>
+        <a class="card dark" href="takeaways.html">
           <span class="label">Card 2</span>
           <span class="head">Takeaways <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 5l7 7-7 7"/></svg></span>
           <span class="desc">What I learned, and what was hardest.</span>
-        </button>
-      </div>
+        </a>
+      </nav>
     </div>
-
-    <!-- Card 1: the Email Sorter -->
-    <section class="panel rust" id="solution" aria-labelledby="solution-title" tabindex="-1" hidden>
-      <div class="panel-top">
-        <div>
-          <p class="kicker">Card 1 · The solution</p>
-          <h2 id="solution-title">Email Sorter</h2>
-        </div>
-        <button class="close" type="button" data-close="solution">Close</button>
-      </div>
-
-      <form id="paste-form" novalidate>
-        <label class="step" for="paste"><span>1.</span> Paste your emails here</label>
-        <textarea id="paste" spellcheck="false" placeholder="From: Gonzaga Registrar <registrar@gonzaga.edu>
-Subject: Spring registration opens Friday
-Check your registration time ticket before Friday.
-
-From: Queen Mary Residences <accommodation@qmul.ac.uk>
-Subject: Your room offer
-Accept your room offer by Dec 15. This is urgent."></textarea>
-        <div class="actions">
-          <button class="btn" type="submit">Sort my emails</button>
-          <button class="link-btn" type="button" id="fill-sample">Fill in sample emails</button>
-          <button class="link-btn" type="button" id="clear" hidden>Clear</button>
-        </div>
-        <p class="error" id="error" role="alert" hidden></p>
-        <p class="note">Everything is sorted right here in your browser. Nothing you paste is saved or sent anywhere.</p>
-        <details class="how">
-          <summary>How do I copy my emails?</summary>
-          <ol>
-            <li>Open an unread email, select it all (<code>Ctrl</code>+<code>A</code> or <code>⌘</code>+<code>A</code> in the message) and copy it.</li>
-            <li>Paste it in the box. Do the same for the next email, pasting each one below the last.</li>
-            <li>Works best when each email has its sender's address in it, like <code>Name &lt;name@gonzaga.edu&gt;</code> or a <code>From:</code> line. You can also type <code>From:</code> and <code>Subject:</code> lines yourself.</li>
-            <li>In the Outlook desktop app you can also select several emails in the list and copy them all at once.</li>
-          </ol>
-        </details>
-      </form>
-
-      <div class="summary" id="summary" tabindex="-1" aria-live="polite">
-        <div class="summary-head">
-          <h3><span class="step-num" style="color:#B9542F">2.</span> <span id="summary-title">Example summary</span><span class="tag" id="summary-tag">SAMPLE</span></h3>
-          <p class="stats" id="stats"></p>
-        </div>
-        <p class="note" id="summary-note">This is made from sample emails. Paste your own above and press "Sort my emails" to see yours here.</p>
-        <button class="link-btn" type="button" id="show-example" hidden style="padding-left:0">Show the example again</button>
-
-        <div class="imp">
-          <h4><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#B9542F" stroke="#B9542F" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Important: <span id="imp-count"></span></h4>
-          <p>Marked high importance, or with "urgent" in the subject or text. These also stay in their category below.</p>
-          <ul class="mails" id="important"></ul>
-        </div>
-        <div class="cats" id="categories"></div>
-      </div>
-    </section>
-
-    <!-- Card 2: Takeaways -->
-    <section class="panel" id="takeaways" aria-labelledby="takeaways-title" tabindex="-1" hidden>
-      <div class="panel-top">
-        <div>
-          <p class="kicker">Card 2</p>
-          <h2 id="takeaways-title">Takeaways</h2>
-        </div>
-        <button class="close" type="button" data-close="takeaways">Close</button>
-      </div>
-      <div class="points">
-        <section class="point">
-          <h3>What I learned</h3>
-          <p>Reading someone's email takes permission from their school or Google, so pasting the text in was the simplest version that works for anyone.</p>
-        </section>
-        <section class="point">
-          <h3>What was hardest</h3>
-          <p>Emails look different depending on where you copy them from, so the sorter has to recognize several formats.</p>
-        </section>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -221,112 +149,5 @@ Accept your room offer by Dec 15. This is urgent."></textarea>
   </footer>
 </div>
 
-<script src="sorter.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-
-// ---------- Opening and closing the cards ----------
-const PANELS = { solution: 'card-solution', takeaways: 'card-takeaways' };
-
-function openPanel(id, scroll) {
-  Object.entries(PANELS).forEach(([pid, cid]) => {
-    const open = pid === id;
-    $(pid).hidden = !open;
-    $(cid).setAttribute('aria-expanded', String(open));
-  });
-  if (id && scroll) {
-    $(id).scrollIntoView({ block: 'start' });
-    $(id).focus({ preventScroll: true });
-  }
-  history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
-}
-
-Object.entries(PANELS).forEach(([pid, cid]) => {
-  $(cid).addEventListener('click', () => openPanel($(cid).getAttribute('aria-expanded') === 'true' ? null : pid, true));
-});
-document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => {
-  const cid = PANELS[b.dataset.close];
-  openPanel(null, false);
-  $(cid).focus();
-}));
-
-// ---------- The summary ----------
-function mailItem(m, left, right, snippet) {
-  const li = el('li');
-  const meta = el('div', 'meta');
-  const r = el('span', right && m.reason === right ? 'why' : null, right || '');
-  meta.append(el('span', null, left), r);
-  li.append(meta, el('span', 'subj', m.subject || '(no subject)'));
-  if (snippet && m.body) li.append(el('span', 'snip', m.body.length > 180 ? m.body.slice(0, 180) + '…' : m.body));
-  return li;
-}
-
-function renderSummary(emails, isExample) {
-  const sorted = emails.map(m => ({ ...m, category: categoryOf(m), reason: importantReason(m) }));
-  const important = sorted.filter(m => m.reason && m.category !== 'Ads / spam');
-
-  $('summary-title').textContent = isExample ? 'Example summary' : 'Your summary';
-  $('summary-tag').textContent = isExample ? 'SAMPLE' : 'YOUR EMAILS';
-  $('summary-tag').className = 'tag' + (isExample ? '' : ' yours');
-  $('summary-note').hidden = !isExample;
-  $('show-example').hidden = isExample;
-  $('stats').textContent = sorted.length + (sorted.length === 1 ? ' email' : ' emails') + ' sorted · ' + important.length + ' important';
-  $('imp-count').textContent = important.length;
-
-  const imp = $('important');
-  imp.textContent = '';
-  important.forEach(m => imp.append(mailItem(m, (m.name || m.address) + ' · ' + m.category, m.reason, false)));
-  if (!important.length) imp.append(el('li', 'empty', 'Nothing marked important.'));
-
-  const wrap = $('categories');
-  wrap.textContent = '';
-  ORDER.forEach((name, i) => {
-    const items = sorted.filter(m => m.category === name);
-    const block = el('div', 'cat');
-    const btn = el('button', 'cat-btn');
-    btn.type = 'button';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'cat-' + i);
-    btn.append(el('span', null, name), el('span', 'count', String(items.length)));
-    btn.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
-    const list = el('ul', 'mails');
-    list.id = 'cat-' + i;
-    list.hidden = true;
-    items.forEach(m => list.append(mailItem(m, m.name || m.address || 'Unknown sender', m.day, true)));
-    if (!items.length) list.append(el('li', 'empty', 'Nothing here.'));
-    btn.addEventListener('click', () => {
-      const open = list.hidden;
-      list.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-    });
-    block.append(btn, list);
-    wrap.append(block);
-  });
-}
-
-function showError(text) { $('error').textContent = text; $('error').hidden = !text; }
-
-$('paste-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const text = $('paste').value;
-  if (!text.trim()) return showError('Paste at least one email first.');
-  const emails = parseEmails(text);
-  if (!emails.length) return showError('Couldn\'t find any emails in that text. Open "How do I copy my emails?" below for tips.');
-  showError('');
-  renderSummary(emails, text.trim() === SAMPLE.trim());
-  $('summary').scrollIntoView({ block: 'start' });
-  $('summary').focus({ preventScroll: true });
-});
-$('paste').addEventListener('input', () => { showError(''); $('clear').hidden = !$('paste').value; });
-$('fill-sample').addEventListener('click', () => { $('paste').value = SAMPLE; $('clear').hidden = false; showError(''); $('paste').focus(); });
-$('clear').addEventListener('click', () => { $('paste').value = ''; $('clear').hidden = true; showError(''); $('paste').focus(); });
-$('show-example').addEventListener('click', () => renderSummary(parseEmails(SAMPLE), true));
-
-renderSummary(parseEmails(SAMPLE), true);
-const start = location.hash.slice(1);
-if (PANELS[start]) openPanel(start, false);
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PANELS[h]) openPanel(h, true); });
-</script>
 </body>
 </html>
