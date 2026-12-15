@@ -3,11 +3,12 @@
 //   city:   the town or city (used to plan the trip and find things to do)
 //   venue:  optional
 //   date:   "YYYY-MM-DD"
-//   time:   optional, "HH:MM" (24-hour), e.g. doors or start time
+//   time:   optional, "HH:MM" (24-hour, local time where the concert is), e.g. "20:00" for 8pm
 //   link:   the ticket page
 //   country: optional two-letter code for concerts outside the UK, e.g. "IE", "BE", "FR"
 // Delete the "sample: true" examples once real concerts are added.
 window.CONCERTS = [
+  { artist: "2Hollis & Lucy Bedroque", city: "Amsterdam", country: "NL", venue: "", date: "2027-04-10", time: "20:00", link: "https://concertful.com/event/1031470" },
   { artist: "Two Door Cinema Club", city: "Belfast", venue: "", date: "2027-01-24", link: "https://www.ticketmaster.ie/two-door-cinema-club-belfast-24-01-2027/event/380064B5E6921E15" },
   { artist: "Palace", city: "Dublin", country: "IE", venue: "", date: "2027-05-02", link: "https://www.ticketmaster.ie/palace-dublin-02-05-2027/event/18006528A38BB40B" },
   { artist: "Night Lovell", city: "London", venue: "", date: "2027-02-22", time: "19:30", link: "" },

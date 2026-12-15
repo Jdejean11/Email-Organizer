@@ -233,7 +233,7 @@ function buildDays(g, km, things, place) {
   const show = DAY(g.date);
   const t = travelFor(g, km, place);
   const type = tripType(t, km).kind;
-  const showLine = 'The show: ' + g.artist + (g.venue ? ' at ' + g.venue : '') + (g.time ? ' (' + g.time + ')' : '');
+  const showLine = 'The show: ' + g.artist + (g.venue ? ' at ' + g.venue : '') + (g.time ? ' (' + g.time + (ccOf(g) === 'GB' ? '' : ' local time') + ')' : '');
   const pick = i => placeName(things[i]);
   const see = (...idx) => { const names = idx.map(pick).filter(Boolean); return names.length ? 'Visit ' + names.join(' and ') : 'Wander the centre and grab food'; };
   const L = (when, what, cls) => ({ when, what, cls });
@@ -260,14 +260,16 @@ function buildDays(g, km, things, place) {
   ];
 }
 
+const ZONES = { GB: 'Europe/London', IE: 'Europe/Dublin', BE: 'Europe/Brussels', NL: 'Europe/Amsterdam', FR: 'Europe/Paris', DE: 'Europe/Berlin', ES: 'Europe/Madrid', PT: 'Europe/Lisbon', IT: 'Europe/Rome', DK: 'Europe/Copenhagen', SE: 'Europe/Stockholm', NO: 'Europe/Oslo', CH: 'Europe/Zurich', AT: 'Europe/Vienna', CZ: 'Europe/Prague', PL: 'Europe/Warsaw' };
 function icsFor(g) {
+  const zone = ZONES[ccOf(g)] || 'Europe/London';
   const pad = n => String(n).padStart(2, '0');
   const d = g.date.replace(/-/g, '');
   let start, end;
   if (g.time) {
     const [hh, mm] = g.time.split(':').map(Number);
-    start = 'DTSTART;TZID=Europe/London:' + d + 'T' + pad(hh) + pad(mm) + '00';
-    end = 'DTEND;TZID=Europe/London:' + d + 'T' + pad(Math.min(hh + 3, 23)) + pad(mm) + '00';
+    start = 'DTSTART;TZID=' + zone + ':' + d + 'T' + pad(hh) + pad(mm) + '00';
+    end = 'DTEND;TZID=' + zone + ':' + d + 'T' + pad(Math.min(hh + 3, 23)) + pad(mm) + '00';
   } else {
     start = 'DTSTART;VALUE=DATE:' + d;
     const next = addDays(DAY(g.date), 1);
